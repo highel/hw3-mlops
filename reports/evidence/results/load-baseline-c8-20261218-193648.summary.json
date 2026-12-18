@@ -1,0 +1,15 @@
+{
+  "preset": "baseline",
+  "config_version": "baseline-7a76b5a7c11f",
+  "concurrency": 8,
+  "requests": 10,
+  "warmup": 2,
+  "wall_ms": 51831,
+  "median_ttft_ms": 18735.0,
+  "median_total_ms": 32069.5,
+  "error_rate": 0.0,
+  "no_text": 0,
+  "states": {
+    "completed": 10
+  }
+}

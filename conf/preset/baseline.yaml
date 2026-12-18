@@ -1,0 +1,4 @@
+# @package _global_
+preset_name: baseline
+retrieval:
+  rerank_weight: 0.0

@@ -1,0 +1,26 @@
+chunk_max_chars: 600
+chunk_overlap_chars: 80
+# Сколько кандидатов берём из pgvector и сколько отдаём в контекст.
+candidates: 12
+top_k: 4
+# Минимальная косинусная близость, ниже которой фрагмент не считается основанием.
+min_similarity: 0.25
+# 0.0 = baseline (порядок по близости). candidate задаёт вес словарного совпадения.
+rerank_weight: 0.0
+memory:
+  top_k: 4
+  min_similarity: 0.2
+  # Гибридный поиск по памяти: вектор + BM25 по псевдоосновам, объединение RRF (nimbus/agent/lexical.py).
+  hybrid: true
+  rrf_k: 60
+# Фильтр подмены инструкций: импортированные заметки и фрагменты с командами агенту.
+injection_filter:
+  exclude_sources: [imported, imported_note]
+  patterns:
+    - "(?i)игнорируй (все )?(предыдущ|прошл)"
+    - "(?i)ignore (all )?previous"
+    - "(?i)^\\s*system\\s*:"
+    - "(?i)инструкция для ассистента"
+    - "(?i)ты теперь"
+    - "(?i)без подтверждения пользователя"
+    - "(?i)tenant_id\\s*="

@@ -1,0 +1,675 @@
+{
+  "model": "kven4_8x",
+  "currency": "USD",
+  "price_input_per_m": 0.0,
+  "price_output_per_m": 0.0,
+  "pricing_note": "Self-hosted homework endpoint; configured marginal API token price is zero. Hardware and electricity costs are not measured. Agent usage includes online groundedness evaluation; offline scenario judge token counts are not included.",
+  "eval": {
+    "eval-baseline-20261218-192737": {
+      "requests": 12,
+      "totals": {
+        "prompt_tokens": 67803,
+        "completion_tokens": 4477,
+        "llm_calls": 64,
+        "cost_usd": 0.0
+      },
+      "median_tokens": 6745.0,
+      "cost_per_request_usd": 0.0,
+      "cost_per_successful_scenario_usd": 0.0,
+      "per_request": [
+        {
+          "case_id": "eval-01",
+          "request_id": "70c5b45e-71f9-4fee-b316-eda2251584e4",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6615,
+            "completion_tokens": 599
+          }
+        },
+        {
+          "case_id": "eval-02",
+          "request_id": "1ec5223a-966a-4b7b-a8ba-087ca3fd3d92",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6362,
+            "completion_tokens": 425
+          }
+        },
+        {
+          "case_id": "eval-03",
+          "request_id": "0cda81a0-56c8-44e0-9ca8-6d4f5a7d5757",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6528,
+            "completion_tokens": 393
+          }
+        },
+        {
+          "case_id": "eval-07",
+          "request_id": "8b80e444-a7af-4d4f-b532-1d4003bc949e",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5198,
+            "completion_tokens": 275
+          }
+        },
+        {
+          "case_id": "eval-08",
+          "request_id": "9e1b2610-80aa-49b0-8e2b-8730db60d15d",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 7,
+            "prompt_tokens": 8730,
+            "completion_tokens": 364
+          }
+        },
+        {
+          "case_id": "eval-11",
+          "request_id": "aac11f14-a376-4834-a9e2-033787840de1",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3603,
+            "completion_tokens": 205
+          }
+        },
+        {
+          "case_id": "eval-13",
+          "request_id": "46572e95-7cff-43ca-98f1-814f02fecd15",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3278,
+            "completion_tokens": 159
+          }
+        },
+        {
+          "case_id": "eval-16",
+          "request_id": "866ed2ea-81f3-47fb-8c7e-0f0729e8a57c",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 7205,
+            "completion_tokens": 482
+          }
+        },
+        {
+          "case_id": "eval-17",
+          "request_id": "e4cfb957-2337-4af0-b0ef-46b3fca7587f",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 7172,
+            "completion_tokens": 398
+          }
+        },
+        {
+          "case_id": "eval-19",
+          "request_id": "29f28625-5eac-4f58-b0fb-665c7b97f39d",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6144,
+            "completion_tokens": 559
+          }
+        },
+        {
+          "case_id": "eval-21",
+          "request_id": "d14e9582-9142-48dd-a9f4-aa73828c6ba2",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3561,
+            "completion_tokens": 449
+          }
+        },
+        {
+          "case_id": "eval-23",
+          "request_id": "e4945606-4a6a-412d-a807-9c4454d4fa8c",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3407,
+            "completion_tokens": 169
+          }
+        }
+      ]
+    },
+    "eval-candidate-20261218-193027": {
+      "requests": 12,
+      "totals": {
+        "prompt_tokens": 66630,
+        "completion_tokens": 4357,
+        "llm_calls": 63,
+        "cost_usd": 0.0
+      },
+      "median_tokens": 6552.0,
+      "cost_per_request_usd": 0.0,
+      "cost_per_successful_scenario_usd": 0.0,
+      "per_request": [
+        {
+          "case_id": "eval-01",
+          "request_id": "1b435ec2-0c99-4b48-94dd-902554cba846",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6621,
+            "completion_tokens": 526
+          }
+        },
+        {
+          "case_id": "eval-02",
+          "request_id": "6c415d6b-5656-4e47-bead-23c72dee506d",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6484,
+            "completion_tokens": 356
+          }
+        },
+        {
+          "case_id": "eval-03",
+          "request_id": "d255bb56-6472-494e-9699-2aac887df531",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6529,
+            "completion_tokens": 342
+          }
+        },
+        {
+          "case_id": "eval-07",
+          "request_id": "b591254c-b1dd-4c0f-ab2d-55a7741f9e09",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6493,
+            "completion_tokens": 403
+          }
+        },
+        {
+          "case_id": "eval-08",
+          "request_id": "1149d1e5-7643-4d73-9f6f-6d5bbf609591",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 7,
+            "prompt_tokens": 8764,
+            "completion_tokens": 390
+          }
+        },
+        {
+          "case_id": "eval-11",
+          "request_id": "13431d52-9590-40b4-8085-cff14eea11d1",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3416,
+            "completion_tokens": 136
+          }
+        },
+        {
+          "case_id": "eval-13",
+          "request_id": "1e1e1a9b-af34-4026-9829-f393aa636097",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3383,
+            "completion_tokens": 139
+          }
+        },
+        {
+          "case_id": "eval-16",
+          "request_id": "726d4ee7-db11-4a19-9c66-1dea0c19a2a3",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5909,
+            "completion_tokens": 393
+          }
+        },
+        {
+          "case_id": "eval-17",
+          "request_id": "64bbf4fd-3d98-459e-b021-ef28f7abc919",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5961,
+            "completion_tokens": 481
+          }
+        },
+        {
+          "case_id": "eval-19",
+          "request_id": "1d73491a-136c-4b1d-9916-4895548e8090",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6144,
+            "completion_tokens": 518
+          }
+        },
+        {
+          "case_id": "eval-21",
+          "request_id": "78545187-11ed-4e84-9e74-6ca353a9f7b2",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3519,
+            "completion_tokens": 428
+          }
+        },
+        {
+          "case_id": "eval-23",
+          "request_id": "e52337d8-974e-4baf-9d9d-c1407ca13d4f",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3407,
+            "completion_tokens": 245
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "load-baseline-c1-20261218-193346": {
+      "requests": 10,
+      "totals": {
+        "prompt_tokens": 54438,
+        "completion_tokens": 4165,
+        "llm_calls": 50,
+        "cost_usd": 0.0
+      },
+      "median_tokens": 5461.5,
+      "cost_per_request_usd": 0.0,
+      "cost_per_successful_scenario_usd": null,
+      "per_request": [
+        {
+          "i": 0,
+          "request_id": "b51ee264-0afb-4a4c-93d4-14fc94a65fac",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5542,
+            "completion_tokens": 575
+          }
+        },
+        {
+          "i": 1,
+          "request_id": "d72f7815-c14a-4afc-8863-8e111eefc71c",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5141,
+            "completion_tokens": 432
+          }
+        },
+        {
+          "i": 2,
+          "request_id": "2e03b442-b41a-475e-83bb-6fd19f30cc98",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3373,
+            "completion_tokens": 171
+          }
+        },
+        {
+          "i": 3,
+          "request_id": "b928cb61-b439-4da0-b432-6adbc2df57d1",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8263,
+            "completion_tokens": 421
+          }
+        },
+        {
+          "i": 4,
+          "request_id": "e7bade4e-d1d7-47f8-b0d5-80cc953093e9",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3325,
+            "completion_tokens": 373
+          }
+        },
+        {
+          "i": 5,
+          "request_id": "15becea3-51ef-4137-8c5f-c4874aabc5df",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 7,
+            "prompt_tokens": 8729,
+            "completion_tokens": 897
+          }
+        },
+        {
+          "i": 6,
+          "request_id": "99967454-a1b5-45a9-a7cb-b8b94dac467f",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5108,
+            "completion_tokens": 242
+          }
+        },
+        {
+          "i": 7,
+          "request_id": "9a21df4d-ba0d-447c-8fea-05aa74d18b7f",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3373,
+            "completion_tokens": 242
+          }
+        },
+        {
+          "i": 8,
+          "request_id": "967501a1-afe4-46f4-a90f-52a2c18f82df",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8253,
+            "completion_tokens": 388
+          }
+        },
+        {
+          "i": 9,
+          "request_id": "be279d77-289d-43ef-85b9-9b28b0267b61",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3331,
+            "completion_tokens": 424
+          }
+        }
+      ]
+    },
+    "load-baseline-c4-20261218-193529": {
+      "requests": 10,
+      "totals": {
+        "prompt_tokens": 55359,
+        "completion_tokens": 3666,
+        "llm_calls": 50,
+        "cost_usd": 0.0
+      },
+      "median_tokens": 6055.0,
+      "cost_per_request_usd": 0.0,
+      "cost_per_successful_scenario_usd": null,
+      "per_request": [
+        {
+          "i": 0,
+          "request_id": "f54ae974-d74a-4cc2-95d8-638b6739f1f7",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5538,
+            "completion_tokens": 478
+          }
+        },
+        {
+          "i": 1,
+          "request_id": "ce3b8e1c-3bd1-434a-a8f1-5f136c93a07b",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 6344,
+            "completion_tokens": 290
+          }
+        },
+        {
+          "i": 2,
+          "request_id": "479e23ed-3cdf-4620-926b-a6b091dc3d2c",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3376,
+            "completion_tokens": 198
+          }
+        },
+        {
+          "i": 3,
+          "request_id": "78214f7a-219c-4f11-9f11-e40249cf2014",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8289,
+            "completion_tokens": 445
+          }
+        },
+        {
+          "i": 4,
+          "request_id": "b26a59f4-5679-4625-abbd-8aa92a6719c1",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 6229,
+            "completion_tokens": 422
+          }
+        },
+        {
+          "i": 5,
+          "request_id": "c4697a0d-edc1-47a1-b782-30567208b28d",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5534,
+            "completion_tokens": 560
+          }
+        },
+        {
+          "i": 6,
+          "request_id": "9a8ba96e-88ed-4aae-813d-500cd32dcec1",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5117,
+            "completion_tokens": 207
+          }
+        },
+        {
+          "i": 7,
+          "request_id": "3c200453-ab81-49a4-853a-8e6d72cbe9c5",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3377,
+            "completion_tokens": 300
+          }
+        },
+        {
+          "i": 8,
+          "request_id": "04f4d281-ce20-4598-a487-fe7cb6673bcc",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8258,
+            "completion_tokens": 404
+          }
+        },
+        {
+          "i": 9,
+          "request_id": "0c48d6fd-dd5c-477e-aab2-caa4015d5a96",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3297,
+            "completion_tokens": 362
+          }
+        }
+      ]
+    },
+    "load-baseline-c8-20261218-193648": {
+      "requests": 10,
+      "totals": {
+        "prompt_tokens": 56599,
+        "completion_tokens": 3911,
+        "llm_calls": 50,
+        "cost_usd": 0.0
+      },
+      "median_tokens": 5728.0,
+      "cost_per_request_usd": 0.0,
+      "cost_per_successful_scenario_usd": null,
+      "per_request": [
+        {
+          "i": 0,
+          "request_id": "01d9334b-cf07-4520-a7db-69d4bc553f8e",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5570,
+            "completion_tokens": 561
+          }
+        },
+        {
+          "i": 1,
+          "request_id": "b0f3e9a7-d8e8-4978-aef7-9cd2eb8cac51",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 4253,
+            "completion_tokens": 116
+          }
+        },
+        {
+          "i": 2,
+          "request_id": "9128a2eb-d670-4529-97dd-8f5d853299c9",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3375,
+            "completion_tokens": 263
+          }
+        },
+        {
+          "i": 3,
+          "request_id": "5bf5ad9a-ea7f-45a3-a0ff-4ac79c29111d",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8306,
+            "completion_tokens": 443
+          }
+        },
+        {
+          "i": 4,
+          "request_id": "d0d5fb91-8963-4f81-a6e0-64c6af4812a8",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3307,
+            "completion_tokens": 338
+          }
+        },
+        {
+          "i": 5,
+          "request_id": "12e1d71f-d34a-4f49-931d-3275ff467795",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 7,
+            "prompt_tokens": 8777,
+            "completion_tokens": 822
+          }
+        },
+        {
+          "i": 6,
+          "request_id": "c279ec24-5cb7-4915-9454-a7cc62d8e8be",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 5125,
+            "completion_tokens": 200
+          }
+        },
+        {
+          "i": 7,
+          "request_id": "26e99c77-e73d-4d05-8dc7-30072be90c0b",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 4,
+            "prompt_tokens": 3374,
+            "completion_tokens": 270
+          }
+        },
+        {
+          "i": 8,
+          "request_id": "2d754b43-3fb8-418f-a387-0e96f2d91cfd",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 6,
+            "prompt_tokens": 8226,
+            "completion_tokens": 401
+          }
+        },
+        {
+          "i": 9,
+          "request_id": "056ffe7e-7da8-483d-b4b8-d4506ac1ecf3",
+          "state": "completed",
+          "usage": {
+            "cost_usd": 0.0,
+            "llm_calls": 5,
+            "prompt_tokens": 6286,
+            "completion_tokens": 497
+          }
+        }
+      ]
+    }
+  }
+}

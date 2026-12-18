@@ -1,0 +1,49 @@
+# Контрактные тесты: отдельный проект nimbusdesk-oper-contract со своими БД и Qdrant, имитатор модели и hash-эмбеддинги.
+# Ключ внешнего провайдера не нужен.
+name: nimbusdesk-oper-contract
+
+services:
+  postgres:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: contract
+      POSTGRES_DB: nimbus
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.18.0
+    tmpfs:
+      - /qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build:
+      context: .
+      target: test
+    image: nimbusdesk-oper/app-test:dev
+    environment:
+      DATABASE_URL: postgresql://nimbus:contract@postgres:5432/nimbus
+      QDRANT_URL: http://qdrant:6333
+      LLM_PROVIDER: mock
+      EMBED_PROVIDER: hash
+      NIMBUS_ADMIN_SECRET: contract-admin-secret
+      NIMBUS_TOKEN_ALICE: contract-token-anna-0001
+      NIMBUS_TOKEN_BORIS: contract-token-boris-0002
+      NIMBUS_TOKEN_ANTON: contract-token-chen-0003
+      NIMBUS_TOKEN_OLGA: contract-token-dana-0004
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}

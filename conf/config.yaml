@@ -1,0 +1,20 @@
+# Корневая конфигурация Hydra. Группы собираются из conf/<group>/<name>.yaml.
+# Пресет (baseline | candidate) выбирается переменной CONFIG и меняет только retrieval.rerank_weight.
+defaults:
+  - data: default
+  - model: default
+  - retrieval: default
+  - runtime: default
+  - evaluation: default
+  - preset: baseline
+  - _self_
+
+# OpenEvals groundedness после потокового ответа; проверка ID и ссылок выполняется отдельно.
+hallucination:
+  timeout_s: 15
+
+app:
+  name: nimbusdesk-agent
+  # Версия схем инструментов. Меняйте при изменении аргументов/результатов инструментов.
+  tools_version: "tools-v1"
+  prompts_dir: prompts

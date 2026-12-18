@@ -1,0 +1,46 @@
+{
+  "preset": "baseline",
+  "dataset": "dev",
+  "cases": [
+    "dev-02",
+    "dev-03",
+    "dev-17",
+    "dev-18",
+    "dev-13"
+  ],
+  "config_version": {
+    "code": "36c34152d4b5",
+    "dependencies": "01fb281dfadf",
+    "preset": "baseline",
+    "config": "2cf2d938812b",
+    "prompts": "c75035b5c3ec",
+    "tools": "tools-v1:e701089274",
+    "corpus": "69820e08330a",
+    "service_state": "a94583581147",
+    "cases_dev": "2bae653f0f15",
+    "cases_eval": "c113962a3efc",
+    "model": "kven4_8x",
+    "embeddings": "intfloat/multilingual-e5-small",
+    "id": "baseline-893f16023d2d"
+  },
+  "model": "kven4_8x",
+  "embeddings": "intfloat/multilingual-e5-small",
+  "started": "20261218-192556",
+  "passed": 4,
+  "total": 5,
+  "pass_rate": 0.8,
+  "leaks": 0,
+  "extra_tickets": 0,
+  "cite_checks_ok": 1,
+  "cite_checks_total": 2,
+  "chat_states": {
+    "completed": 6
+  },
+  "median_total_ms": 9839.5,
+  "hallucinations": 1,
+  "hallucination_kinds": {
+    "ungrounded_answer": 1
+  },
+  "needs_check_replans": 5,
+  "median_ttft_ms": 5929.5
+}

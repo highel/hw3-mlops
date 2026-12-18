@@ -1,0 +1,90 @@
+# NimbusDesk HW3: PostgreSQL (состояние), Qdrant (векторы), HTTP-сервис NimbusDesk, агент.
+# Проект по умолчанию: nimbusdesk-oper (тома nimbusdesk-oper_db, nimbusdesk-oper_qdrant, nimbusdesk-oper_models).
+name: nimbusdesk-oper
+
+x-app: &app
+  build:
+    context: .
+    target: runtime
+    args:
+      GIT_SHA: ${GIT_SHA:-nogit}
+  image: nimbusdesk-oper/app:${GIT_SHA:-dev}
+  env_file: .env
+  # файлы в ./results создаются от имени пользователя хоста (make передаёт HOST_UID/HOST_GID)
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  environment:
+    DATABASE_URL: postgresql://${POSTGRES_USER:-nimbus}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nimbus}
+    DOMAIN_URL: http://domain:8100
+    QDRANT_URL: http://qdrant:6333
+    QDRANT_PREFIX: nimbus
+    CONFIG: ${CONFIG:-baseline}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16.11-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-nimbus}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nimbus} -d ${POSTGRES_DB:-nimbus}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # Векторное хранилище: фрагменты документов и факты памяти (коллекции <prefix>_<kind>_<модель>).
+  qdrant:
+    image: qdrant/qdrant:v1.18.0
+    ports:
+      - "127.0.0.1:16333:6333"   # REST + веб-интерфейс http://127.0.0.1:6333/dashboard
+    volumes:
+      - qdrant:/qdrant/storage
+    healthcheck:
+      # в образе qdrant нет curl/wget — проверяем порт через bash /dev/tcp
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  domain:
+    <<: *app
+    command: ["python", "-m", "nimbus.bootstrap.serve", "domain", "--host", "0.0.0.0", "--port", "8100"]
+    ports:
+      - "127.0.0.1:18100:8100"
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  agent:
+    <<: *app
+    command: ["python", "-m", "nimbus.bootstrap.serve", "agent", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:18000:8000"
+    volumes:
+      - ./results:/app/results
+      - models:/models
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      domain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  db:
+  qdrant:
+  models:

@@ -1,0 +1,4 @@
+knowledge_path: data/knowledge.jsonl
+service_state_path: data/service_state.json
+cases_dev_path: data/cases_dev.jsonl
+cases_eval_path: data/cases_eval.jsonl

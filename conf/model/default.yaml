@@ -1,0 +1,32 @@
+# Генеративная модель: любой OpenAI-совместимый /v1/chat/completions с tools и stream.
+# provider: openai | mock (имитатор для тестов, без сети и ключей)
+provider: ${oc.env:LLM_PROVIDER,openai}
+# По умолчанию используется публичный Qwen4 endpoint для проверки домашнего задания.
+base_url: ${oc.env:LLM_BASE_URL,https://tre.io/homework/v1}
+api_key_env: LLM_API_KEY
+name: ${oc.env:LLM_MODEL,kven4_8x}
+temperature: 0.0
+max_output_tokens: 700
+planner_max_tokens: 400
+request_timeout_s: 120
+# Дополнительные поля тела запроса (llama.cpp: отключить "мышление" Qwen для низкой задержки).
+# Шаблон Qwen на сервере требует согласованных enable_thinking=false и reasoning_effort=off.
+extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+    reasoning_effort: "off"
+# Цены за 1M токенов для оценки стоимости внешнего API (0 = локальная модель).
+price_input_per_m: ${oc.decode:${oc.env:LLM_PRICE_INPUT_PER_M,0}}
+price_output_per_m: ${oc.decode:${oc.env:LLM_PRICE_OUTPUT_PER_M,0}}
+
+embeddings:
+  # provider: local (Sentence Transformers) | openai (внешний API) | hash (тесты)
+  provider: ${oc.env:EMBED_PROVIDER,local}
+  base_url: '${oc.env:EMBED_BASE_URL,""}'
+  api_key_env: EMBED_API_KEY
+  name: ${oc.env:EMBED_MODEL,intfloat/multilingual-e5-small}
+  # Префиксы для моделей семейства E5 (для bge-m3 оставьте пустыми).
+  query_prefix: '${oc.env:EMBED_QUERY_PREFIX,"query: "}'
+  passage_prefix: '${oc.env:EMBED_PASSAGE_PREFIX,"passage: "}'
+  batch_size: 16
+  request_timeout_s: 60

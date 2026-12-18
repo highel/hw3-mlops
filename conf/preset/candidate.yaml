@@ -1,0 +1,5 @@
+# @package _global_
+# Единственное отличие от baseline: вес словарного совпадения при переранжировании.
+preset_name: candidate
+retrieval:
+  rerank_weight: 0.3

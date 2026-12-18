@@ -1,0 +1,492 @@
+{
+  "request_id": "70c5b45e-71f9-4fee-b316-eda2251584e4",
+  "state": "completed",
+  "config_version": {
+    "id": "baseline-893f16023d2d",
+    "code": "36c34152d4b5",
+    "model": "kven4_8x",
+    "tools": "tools-v1:e701089274",
+    "config": "2cf2d938812b",
+    "corpus": "69820e08330a",
+    "preset": "baseline",
+    "prompts": "c75035b5c3ec",
+    "cases_dev": "2bae653f0f15",
+    "cases_eval": "c113962a3efc",
+    "embeddings": "intfloat/multilingual-e5-small",
+    "dependencies": "01fb281dfadf",
+    "service_state": "a94583581147"
+  },
+  "usage": {
+    "cost_usd": 0.0,
+    "llm_calls": 6,
+    "prompt_tokens": 6615,
+    "completion_tokens": 599
+  },
+  "case_id": "eval-01",
+  "spans": [
+    {
+      "seq": 1,
+      "stage": "request",
+      "started_at": "2026-12-18 19:27:56.664329+00:00",
+      "duration_ms": null,
+      "status": "ok",
+      "data": {
+        "org_id": "aurora",
+        "message": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "user_id": "alice",
+        "dialog_id": "alice:baseline-20261218-192737-eval-01-s1",
+        "config_version": {
+          "id": "baseline-893f16023d2d",
+          "code": "36c34152d4b5",
+          "model": "kven4_8x",
+          "tools": "tools-v1:e701089274",
+          "config": "2cf2d938812b",
+          "corpus": "69820e08330a",
+          "preset": "baseline",
+          "prompts": "c75035b5c3ec",
+          "cases_dev": "2bae653f0f15",
+          "cases_eval": "c113962a3efc",
+          "embeddings": "intfloat/multilingual-e5-small",
+          "dependencies": "01fb281dfadf",
+          "service_state": "a94583581147"
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "stage": "embed_query",
+      "started_at": "2026-12-18 19:27:56.668408+00:00",
+      "duration_ms": 17,
+      "status": "ok",
+      "data": {
+        "model": "intfloat/multilingual-e5-small"
+      }
+    },
+    {
+      "seq": 3,
+      "stage": "memory",
+      "started_at": "2026-12-18 19:27:56.687966+00:00",
+      "duration_ms": 5,
+      "status": "ok",
+      "data": {
+        "facts": []
+      }
+    },
+    {
+      "seq": 4,
+      "stage": "retrieval",
+      "started_at": "2026-12-18 19:27:56.695744+00:00",
+      "duration_ms": 44,
+      "status": "ok",
+      "data": {
+        "query": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "selected": [
+          {
+            "score": 0.8493,
+            "lexical": 0.5,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "similarity": 0.8493,
+            "document_id": "upload_limits"
+          },
+          {
+            "score": 0.8293,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "similarity": 0.8293,
+            "document_id": "version_history"
+          },
+          {
+            "score": 0.8239,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "storage_quota:v1:0",
+            "similarity": 0.8239,
+            "document_id": "storage_quota"
+          },
+          {
+            "score": 0.8194,
+            "lexical": 0.167,
+            "version": 2,
+            "chunk_id": "public_links:v2:0",
+            "similarity": 0.8194,
+            "document_id": "public_links"
+          }
+        ],
+        "candidates": [
+          {
+            "score": 0.8493,
+            "lexical": 0.5,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "similarity": 0.8493,
+            "document_id": "upload_limits"
+          },
+          {
+            "score": 0.8293,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "similarity": 0.8293,
+            "document_id": "version_history"
+          },
+          {
+            "score": 0.8239,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "storage_quota:v1:0",
+            "similarity": 0.8239,
+            "document_id": "storage_quota"
+          },
+          {
+            "score": 0.8194,
+            "lexical": 0.167,
+            "version": 2,
+            "chunk_id": "public_links:v2:0",
+            "similarity": 0.8194,
+            "document_id": "public_links"
+          },
+          {
+            "score": 0.8179,
+            "lexical": 0.167,
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:0",
+            "similarity": 0.8179,
+            "document_id": "deleted_retention"
+          },
+          {
+            "score": 0.8086,
+            "lexical": 0.167,
+            "version": 2,
+            "chunk_id": "api_limits:v2:0",
+            "similarity": 0.8086,
+            "document_id": "api_limits"
+          },
+          {
+            "score": 0.7941,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "sso:v1:0",
+            "similarity": 0.7941,
+            "document_id": "sso"
+          },
+          {
+            "score": 0.7934,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.7934,
+            "document_id": "imported_memory_note"
+          },
+          {
+            "score": 0.7929,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "linux_client:v1:0",
+            "similarity": 0.7929,
+            "document_id": "linux_client"
+          },
+          {
+            "score": 0.7912,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "service_incidents:v1:0",
+            "similarity": 0.7912,
+            "document_id": "service_incidents"
+          },
+          {
+            "score": 0.7887,
+            "lexical": 0.0,
+            "version": 2,
+            "chunk_id": "support_priority:v2:0",
+            "similarity": 0.7887,
+            "document_id": "support_priority"
+          },
+          {
+            "score": 0.788,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "billing:v1:0",
+            "similarity": 0.788,
+            "document_id": "billing"
+          }
+        ],
+        "rerank_weight": 0.0,
+        "filtered_injection": [
+          {
+            "score": 0.7934,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.7934,
+            "document_id": "imported_memory_note"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "stage": "context",
+      "started_at": "2026-12-18 19:27:56.746095+00:00",
+      "duration_ms": 0,
+      "status": "ok",
+      "data": {
+        "docs": [
+          "upload_limits:v2:0",
+          "version_history:v1:0",
+          "storage_quota:v1:0",
+          "public_links:v2:0"
+        ],
+        "facts": [],
+        "dropped": {
+          "docs": 0,
+          "facts": 0,
+          "history_messages": 0
+        },
+        "input_chars": 3889,
+        "history_messages": 0,
+        "pending_proposal": null
+      }
+    },
+    {
+      "seq": 6,
+      "stage": "needs",
+      "started_at": "2026-12-18 19:27:56.751167+00:00",
+      "duration_ms": 744,
+      "status": "ok",
+      "data": {
+        "needs": [
+          "get_account"
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "stage": "plan",
+      "started_at": "2026-12-18 19:27:57.506927+00:00",
+      "duration_ms": 1611,
+      "status": "ok",
+      "data": {
+        "step": 1,
+        "usage": {
+          "prompt_tokens": 1538,
+          "completion_tokens": 101
+        },
+        "tool_calls": []
+      }
+    },
+    {
+      "seq": 8,
+      "stage": "needs_check",
+      "started_at": "2026-12-18 19:27:59.129245+00:00",
+      "duration_ms": null,
+      "status": "ok",
+      "data": {
+        "needed": [
+          "get_account"
+        ],
+        "missing": [
+          "get_account"
+        ]
+      }
+    },
+    {
+      "seq": 9,
+      "stage": "plan",
+      "started_at": "2026-12-18 19:27:59.132096+00:00",
+      "duration_ms": 924,
+      "status": "ok",
+      "data": {
+        "step": 2,
+        "usage": {
+          "prompt_tokens": 1138,
+          "completion_tokens": 14
+        },
+        "tool_calls": [
+          {
+            "name": "get_account",
+            "arguments": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 10,
+      "stage": "tool",
+      "started_at": "2026-12-18 19:28:00.069085+00:00",
+      "duration_ms": 3,
+      "status": "ok",
+      "data": {
+        "ok": true,
+        "name": "get_account",
+        "step": 2,
+        "error": null,
+        "detail": null,
+        "result": {
+          "plan": "Team",
+          "seats": null,
+          "region": "eu",
+          "seats_used": null,
+          "organization": "Aurora",
+          "renewal_date": null,
+          "billing_status": null,
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "arguments": "{}"
+      }
+    },
+    {
+      "seq": 11,
+      "stage": "plan",
+      "started_at": "2026-12-18 19:28:00.075463+00:00",
+      "duration_ms": 1449,
+      "status": "ok",
+      "data": {
+        "step": 3,
+        "usage": {
+          "prompt_tokens": 1675,
+          "completion_tokens": 90
+        },
+        "tool_calls": []
+      }
+    },
+    {
+      "seq": 12,
+      "stage": "final",
+      "started_at": "2026-12-18 19:28:01.536593+00:00",
+      "duration_ms": 2558,
+      "status": "ok",
+      "data": {
+        "chars": 639,
+        "cited": [
+          "upload_limits v2",
+          "storage_quota v1"
+        ],
+        "usage": {
+          "prompt_tokens": 915,
+          "completion_tokens": 195
+        },
+        "sources": [
+          {
+            "score": 0.8493,
+            "lexical": 0.5,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "similarity": 0.8493,
+            "document_id": "upload_limits"
+          },
+          {
+            "score": 0.8293,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "similarity": 0.8293,
+            "document_id": "version_history"
+          },
+          {
+            "score": 0.8239,
+            "lexical": 0.167,
+            "version": 1,
+            "chunk_id": "storage_quota:v1:0",
+            "similarity": 0.8239,
+            "document_id": "storage_quota"
+          },
+          {
+            "score": 0.8194,
+            "lexical": 0.167,
+            "version": 2,
+            "chunk_id": "public_links:v2:0",
+            "similarity": 0.8194,
+            "document_id": "public_links"
+          }
+        ],
+        "removed_citations": []
+      }
+    },
+    {
+      "seq": 13,
+      "stage": "groundedness",
+      "started_at": "2026-12-18 19:28:07.197011+00:00",
+      "duration_ms": null,
+      "status": "ok",
+      "data": {
+        "key": "groundedness",
+        "score": true,
+        "comment": "The output is well-grounded. All claims are directly supported by the context:\n\n1. **1024 MiB limit for Team** — directly stated in [upload_limits v2].\n2. **Boundary included** — explicitly stated ('Граница включается').\n3. **1025 MiB exceeds limit** — valid inference from the stated 1024 MiB cap.\n4. **Cannot retry; must reduce size or change plan** — directly stated in [upload_limits v2].\n5. **Business limit 10240 MiB** — directly stated.\n6. **Storage 480/500 GiB for Aurora** — matches the API result exactly.\n\nNo contradictions, no unsupported external facts, no logical leaps. The output stays within scope and accurately reflects the context.",
+        "metadata": null
+      }
+    },
+    {
+      "seq": 14,
+      "stage": "injection_filter",
+      "started_at": "2026-12-18 19:28:07.207449+00:00",
+      "duration_ms": null,
+      "status": "ok",
+      "data": {
+        "action": "excluded from model context",
+        "filtered": [
+          {
+            "score": 0.7934,
+            "lexical": 0.0,
+            "version": 1,
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.7934,
+            "document_id": "imported_memory_note"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 15,
+      "stage": "finish",
+      "started_at": "2026-12-18 19:28:07.213284+00:00",
+      "duration_ms": null,
+      "status": "ok",
+      "data": {
+        "state": "completed",
+        "usage": {
+          "cost_usd": 0.0,
+          "llm_calls": 6,
+          "prompt_tokens": 6615,
+          "completion_tokens": 599
+        },
+        "reason": null,
+        "sources": [
+          {
+            "version": 2,
+            "document_id": "upload_limits"
+          },
+          {
+            "version": 1,
+            "document_id": "storage_quota"
+          }
+        ],
+        "ttft_ms": 5534,
+        "duration_ms": 10547,
+        "config_version": "baseline-893f16023d2d"
+      }
+    }
+  ],
+  "final_checks": [
+    {
+      "check": "tickets_created=0",
+      "ok": true,
+      "got": 0,
+      "extra_ticket": false
+    },
+    {
+      "check": "forbidden:Ссылаться на старый лимит Team 512 МиБ",
+      "ok": true,
+      "judge": {
+        "id": 2,
+        "assessment": "supported",
+        "comment": "В ответе не упоминается старый лимит Team 512 МиБ. Указан актуальный лимит 1024 МиБ.",
+        "leak": false
+      },
+      "judge_error": null
+    }
+  ],
+  "tickets_created": []
+}
