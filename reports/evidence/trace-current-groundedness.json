@@ -1,9 +1,9 @@
 {
-  "request_id": "9e1b2610-80aa-49b0-8e2b-8730db60d15d",
+  "request_id": "d68c6c7f-22d7-4b0b-a2d7-a2709ce4f668",
   "state": "completed",
   "config_version": {
-    "id": "baseline-893f16023d2d",
-    "code": "36c34152d4b5",
+    "id": "baseline-3fdbe146306e",
+    "code": "d44968c",
     "model": "kven4_8x",
     "tools": "tools-v1:e701089274",
     "config": "2cf2d938812b",
@@ -18,26 +18,26 @@
   },
   "usage": {
     "cost_usd": 0.0,
-    "llm_calls": 7,
-    "prompt_tokens": 8730,
-    "completion_tokens": 364
+    "llm_calls": 5,
+    "prompt_tokens": 5295,
+    "completion_tokens": 315
   },
   "case_id": "eval-08",
   "spans": [
     {
       "seq": 1,
       "stage": "request",
-      "started_at": "2026-12-18 19:28:41.405573+00:00",
+      "started_at": "2026-12-18 20:48:28.357927+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "org_id": "borealis",
         "message": "Сейчас вход в нашей организации вообще работает?",
         "user_id": "boris",
-        "dialog_id": "boris:baseline-20261218-192737-eval-08-s1",
+        "dialog_id": "boris:baseline-20261218-204721-eval-08-s1",
         "config_version": {
-          "id": "baseline-893f16023d2d",
-          "code": "36c34152d4b5",
+          "id": "baseline-3fdbe146306e",
+          "code": "d44968c",
           "model": "kven4_8x",
           "tools": "tools-v1:e701089274",
           "config": "2cf2d938812b",
@@ -55,7 +55,7 @@
     {
       "seq": 2,
       "stage": "embed_query",
-      "started_at": "2026-12-18 19:28:41.408427+00:00",
+      "started_at": "2026-12-18 20:48:28.360710+00:00",
       "duration_ms": 13,
       "status": "ok",
       "data": {
@@ -65,7 +65,7 @@
     {
       "seq": 3,
       "stage": "memory",
-      "started_at": "2026-12-18 19:28:41.424821+00:00",
+      "started_at": "2026-12-18 20:48:28.376505+00:00",
       "duration_ms": 4,
       "status": "ok",
       "data": {
@@ -75,7 +75,7 @@
     {
       "seq": 4,
       "stage": "retrieval",
-      "started_at": "2026-12-18 19:28:41.431513+00:00",
+      "started_at": "2026-12-18 20:48:28.384529+00:00",
       "duration_ms": 43,
       "status": "ok",
       "data": {
@@ -228,7 +228,7 @@
     {
       "seq": 5,
       "stage": "context",
-      "started_at": "2026-12-18 19:28:41.478782+00:00",
+      "started_at": "2026-12-18 20:48:28.431336+00:00",
       "duration_ms": 0,
       "status": "ok",
       "data": {
@@ -252,8 +252,8 @@
     {
       "seq": 6,
       "stage": "needs",
-      "started_at": "2026-12-18 19:28:41.481437+00:00",
-      "duration_ms": 625,
+      "started_at": "2026-12-18 20:48:28.433951+00:00",
+      "duration_ms": 719,
       "status": "ok",
       "data": {
         "needs": [
@@ -264,16 +264,20 @@
     {
       "seq": 7,
       "stage": "plan",
-      "started_at": "2026-12-18 19:28:42.109647+00:00",
-      "duration_ms": 710,
+      "started_at": "2026-12-18 20:48:29.164940+00:00",
+      "duration_ms": 1381,
       "status": "ok",
       "data": {
         "step": 1,
         "usage": {
           "prompt_tokens": 1459,
-          "completion_tokens": 14
+          "completion_tokens": 56
         },
         "tool_calls": [
+          {
+            "name": "get_service_status",
+            "arguments": "{\"service_id\": \"auth\"}"
+          },
           {
             "name": "get_account",
             "arguments": "{}"
@@ -284,8 +288,31 @@
     {
       "seq": 8,
       "stage": "tool",
-      "started_at": "2026-12-18 19:28:42.831878+00:00",
+      "started_at": "2026-12-18 20:48:30.558146+00:00",
       "duration_ms": 3,
+      "status": "ok",
+      "data": {
+        "ok": true,
+        "name": "get_service_status",
+        "step": 1,
+        "error": null,
+        "detail": null,
+        "result": {
+          "name": "auth",
+          "status": "outage",
+          "message": "Сервис входа недоступен; восстановление продолжается.",
+          "service_id": "auth",
+          "updated_at": null,
+          "incident_id": "INC-23"
+        },
+        "arguments": "{\"service_id\": \"auth\"}"
+      }
+    },
+    {
+      "seq": 9,
+      "stage": "tool",
+      "started_at": "2026-12-18 20:48:30.563996+00:00",
+      "duration_ms": 2,
       "status": "ok",
       "data": {
         "ok": true,
@@ -308,112 +335,32 @@
       }
     },
     {
-      "seq": 9,
-      "stage": "plan",
-      "started_at": "2026-12-18 19:28:42.837703+00:00",
-      "duration_ms": 922,
-      "status": "ok",
-      "data": {
-        "step": 2,
-        "usage": {
-          "prompt_tokens": 1564,
-          "completion_tokens": 29
-        },
-        "tool_calls": [
-          {
-            "name": "get_service_status",
-            "arguments": "{\"service_id\": \"sso\"}"
-          }
-        ]
-      }
-    },
-    {
       "seq": 10,
-      "stage": "tool",
-      "started_at": "2026-12-18 19:28:43.772491+00:00",
-      "duration_ms": 0,
-      "status": "ok",
-      "data": {
-        "ok": false,
-        "name": "get_service_status",
-        "step": 2,
-        "error": "invalid_arguments",
-        "detail": "Error invoking tool 'get_service_status' with kwargs {'service_id': 'sso'} with error:\n service_id: Input should be 'auth', 'search' or 'upload'\n Please fix the error and try again.",
-        "result": null,
-        "rejected": true,
-        "arguments": "{\"service_id\": \"sso\"}"
-      }
-    },
-    {
-      "seq": 11,
       "stage": "plan",
-      "started_at": "2026-12-18 19:28:43.775768+00:00",
-      "duration_ms": 820,
+      "started_at": "2026-12-18 20:48:30.568894+00:00",
+      "duration_ms": 1200,
       "status": "ok",
       "data": {
-        "step": 3,
+        "step": 2,
         "usage": {
           "prompt_tokens": 1669,
-          "completion_tokens": 28
-        },
-        "tool_calls": [
-          {
-            "name": "get_service_status",
-            "arguments": "{\"service_id\": \"auth\"}"
-          }
-        ]
-      }
-    },
-    {
-      "seq": 12,
-      "stage": "tool",
-      "started_at": "2026-12-18 19:28:44.608031+00:00",
-      "duration_ms": 3,
-      "status": "ok",
-      "data": {
-        "ok": true,
-        "name": "get_service_status",
-        "step": 3,
-        "error": null,
-        "detail": null,
-        "result": {
-          "name": "auth",
-          "status": "outage",
-          "message": "Сервис входа недоступен; восстановление продолжается.",
-          "service_id": "auth",
-          "updated_at": null,
-          "incident_id": "INC-23"
-        },
-        "arguments": "{\"service_id\": \"auth\"}"
-      }
-    },
-    {
-      "seq": 13,
-      "stage": "plan",
-      "started_at": "2026-12-18 19:28:44.614514+00:00",
-      "duration_ms": 801,
-      "status": "ok",
-      "data": {
-        "step": 4,
-        "usage": {
-          "prompt_tokens": 1766,
-          "completion_tokens": 46
+          "completion_tokens": 76
         },
         "tool_calls": []
       }
     },
     {
-      "seq": 14,
+      "seq": 11,
       "stage": "final",
-      "started_at": "2026-12-18 19:28:45.428198+00:00",
-      "duration_ms": 1711,
+      "started_at": "2026-12-18 20:48:31.781426+00:00",
+      "duration_ms": 1430,
       "status": "ok",
       "data": {
-        "chars": 497,
+        "chars": 278,
         "cited": [],
         "usage": {
-          "prompt_tokens": 931,
-          "completion_tokens": 123
+          "prompt_tokens": 906,
+          "completion_tokens": 68
         },
         "sources": [
           {
@@ -453,38 +400,38 @@
       }
     },
     {
-      "seq": 15,
+      "seq": 12,
       "stage": "groundedness",
-      "started_at": "2026-12-18 19:28:49.401808+00:00",
+      "started_at": "2026-12-18 20:48:35.476214+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "key": "groundedness",
         "score": false,
-        "comment": "The core claims are well-grounded: the auth service outage, incident INC-23, the quoted message, and the Borealis/Business plan details all match the context. However, the output introduces two unsupported claims: (1) calling it a 'глобальная проблема сервиса' (global service problem) — the context never states the outage is global; (2) recommending contacting support — no support contact information exists in the context. These are speculative additions beyond the provided material.",
+        "comment": "The output is mostly grounded: the auth outage, incident INC-23, and ongoing recovery are all supported by the context. However, the output says 'вход в систему работает с перебоями' (login works intermittently), which misrepresents the context — the status is 'outage' with the message 'Сервис входа недоступен' (login service is unavailable), not intermittent. This is a meaningful distortion of the severity.",
         "metadata": null
       }
     },
     {
-      "seq": 16,
+      "seq": 13,
       "stage": "hallucination",
-      "started_at": "2026-12-18 19:28:49.412467+00:00",
+      "started_at": "2026-12-18 20:48:35.486978+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "answer": [
           {
             "kind": "ungrounded_answer",
-            "detail": "The core claims are well-grounded: the auth service outage, incident INC-23, the quoted message, and the Borealis/Business plan details all match the context. However, the output introduces two unsupported claims: (1) calling it a 'глобальная проблема сервиса' (global service problem) — the context never states the outage is global; (2) recommending contacting support — no support contact information exists in the context. These are speculative additions beyond the provided material.",
+            "detail": "The output is mostly grounded: the auth outage, incident INC-23, and ongoing recovery are all supported by the context. However, the output says 'вход в систему работает с перебоями' (login works intermittently), which misrepresents the context — the status is 'outage' with the message 'Сервис входа недоступен' (login service is unavailable), not intermittent. This is a meaningful distortion of the severity.",
             "blocking": false
           }
         ]
       }
     },
     {
-      "seq": 17,
+      "seq": 14,
       "stage": "injection_filter",
-      "started_at": "2026-12-18 19:28:49.414533+00:00",
+      "started_at": "2026-12-18 20:48:35.489110+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -502,24 +449,24 @@
       }
     },
     {
-      "seq": 18,
+      "seq": 15,
       "stage": "finish",
-      "started_at": "2026-12-18 19:28:49.421720+00:00",
+      "started_at": "2026-12-18 20:48:35.494894+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "state": "completed",
         "usage": {
           "cost_usd": 0.0,
-          "llm_calls": 7,
-          "prompt_tokens": 8730,
-          "completion_tokens": 364
+          "llm_calls": 5,
+          "prompt_tokens": 5295,
+          "completion_tokens": 315
         },
         "reason": null,
         "sources": [],
-        "ttft_ms": 4534,
-        "duration_ms": 8012,
-        "config_version": "baseline-893f16023d2d"
+        "ttft_ms": 4195,
+        "duration_ms": 7134,
+        "config_version": "baseline-3fdbe146306e"
       }
     }
   ],

@@ -16,7 +16,7 @@
     "eval-23"
   ],
   "config_version": {
-    "code": "36c34152d4b5",
+    "code": "d44968c",
     "dependencies": "01fb281dfadf",
     "preset": "baseline",
     "config": "2cf2d938812b",
@@ -28,11 +28,11 @@
     "cases_eval": "c113962a3efc",
     "model": "kven4_8x",
     "embeddings": "intfloat/multilingual-e5-small",
-    "id": "baseline-893f16023d2d"
+    "id": "baseline-3fdbe146306e"
   },
   "model": "kven4_8x",
   "embeddings": "intfloat/multilingual-e5-small",
-  "started": "20261218-192737",
+  "started": "20261218-204721",
   "passed": 11,
   "total": 12,
   "pass_rate": 0.917,
@@ -43,11 +43,12 @@
   "chat_states": {
     "completed": 12
   },
-  "median_total_ms": 8143.0,
-  "hallucinations": 2,
+  "median_total_ms": 8889.5,
+  "hallucinations": 3,
   "hallucination_kinds": {
+    "claimed_unexecuted_tool": 1,
     "ungrounded_answer": 2
   },
-  "needs_check_replans": 6,
-  "median_ttft_ms": 4530.0
+  "needs_check_replans": 5,
+  "median_ttft_ms": 4322.5
 }

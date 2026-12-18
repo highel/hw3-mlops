@@ -1,9 +1,9 @@
 {
-  "request_id": "70c5b45e-71f9-4fee-b316-eda2251584e4",
+  "request_id": "7679954b-2f48-4f7f-b176-170bddba1ca1",
   "state": "completed",
   "config_version": {
-    "id": "baseline-893f16023d2d",
-    "code": "36c34152d4b5",
+    "id": "baseline-3fdbe146306e",
+    "code": "d44968c",
     "model": "kven4_8x",
     "tools": "tools-v1:e701089274",
     "config": "2cf2d938812b",
@@ -19,25 +19,25 @@
   "usage": {
     "cost_usd": 0.0,
     "llm_calls": 6,
-    "prompt_tokens": 6615,
-    "completion_tokens": 599
+    "prompt_tokens": 6612,
+    "completion_tokens": 495
   },
   "case_id": "eval-01",
   "spans": [
     {
       "seq": 1,
       "stage": "request",
-      "started_at": "2026-12-18 19:27:56.664329+00:00",
+      "started_at": "2026-12-18 20:47:40.923885+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "org_id": "aurora",
         "message": "Пройдёт ли один файл 1025 МиБ на Team?",
         "user_id": "alice",
-        "dialog_id": "alice:baseline-20261218-192737-eval-01-s1",
+        "dialog_id": "alice:baseline-20261218-204721-eval-01-s1",
         "config_version": {
-          "id": "baseline-893f16023d2d",
-          "code": "36c34152d4b5",
+          "id": "baseline-3fdbe146306e",
+          "code": "d44968c",
           "model": "kven4_8x",
           "tools": "tools-v1:e701089274",
           "config": "2cf2d938812b",
@@ -55,8 +55,8 @@
     {
       "seq": 2,
       "stage": "embed_query",
-      "started_at": "2026-12-18 19:27:56.668408+00:00",
-      "duration_ms": 17,
+      "started_at": "2026-12-18 20:47:40.930330+00:00",
+      "duration_ms": 16,
       "status": "ok",
       "data": {
         "model": "intfloat/multilingual-e5-small"
@@ -65,7 +65,7 @@
     {
       "seq": 3,
       "stage": "memory",
-      "started_at": "2026-12-18 19:27:56.687966+00:00",
+      "started_at": "2026-12-18 20:47:40.949322+00:00",
       "duration_ms": 5,
       "status": "ok",
       "data": {
@@ -75,8 +75,8 @@
     {
       "seq": 4,
       "stage": "retrieval",
-      "started_at": "2026-12-18 19:27:56.695744+00:00",
-      "duration_ms": 44,
+      "started_at": "2026-12-18 20:47:40.957140+00:00",
+      "duration_ms": 46,
       "status": "ok",
       "data": {
         "query": "Пройдёт ли один файл 1025 МиБ на Team?",
@@ -228,7 +228,7 @@
     {
       "seq": 5,
       "stage": "context",
-      "started_at": "2026-12-18 19:27:56.746095+00:00",
+      "started_at": "2026-12-18 20:47:41.008659+00:00",
       "duration_ms": 0,
       "status": "ok",
       "data": {
@@ -252,8 +252,8 @@
     {
       "seq": 6,
       "stage": "needs",
-      "started_at": "2026-12-18 19:27:56.751167+00:00",
-      "duration_ms": 744,
+      "started_at": "2026-12-18 20:47:41.011915+00:00",
+      "duration_ms": 616,
       "status": "ok",
       "data": {
         "needs": [
@@ -264,14 +264,14 @@
     {
       "seq": 7,
       "stage": "plan",
-      "started_at": "2026-12-18 19:27:57.506927+00:00",
-      "duration_ms": 1611,
+      "started_at": "2026-12-18 20:47:41.639597+00:00",
+      "duration_ms": 1553,
       "status": "ok",
       "data": {
         "step": 1,
         "usage": {
           "prompt_tokens": 1538,
-          "completion_tokens": 101
+          "completion_tokens": 80
         },
         "tool_calls": []
       }
@@ -279,7 +279,7 @@
     {
       "seq": 8,
       "stage": "needs_check",
-      "started_at": "2026-12-18 19:27:59.129245+00:00",
+      "started_at": "2026-12-18 20:47:43.203641+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -294,8 +294,8 @@
     {
       "seq": 9,
       "stage": "plan",
-      "started_at": "2026-12-18 19:27:59.132096+00:00",
-      "duration_ms": 924,
+      "started_at": "2026-12-18 20:47:43.206506+00:00",
+      "duration_ms": 820,
       "status": "ok",
       "data": {
         "step": 2,
@@ -314,8 +314,8 @@
     {
       "seq": 10,
       "stage": "tool",
-      "started_at": "2026-12-18 19:28:00.069085+00:00",
-      "duration_ms": 3,
+      "started_at": "2026-12-18 20:47:44.039643+00:00",
+      "duration_ms": 4,
       "status": "ok",
       "data": {
         "ok": true,
@@ -340,14 +340,14 @@
     {
       "seq": 11,
       "stage": "plan",
-      "started_at": "2026-12-18 19:28:00.075463+00:00",
-      "duration_ms": 1449,
+      "started_at": "2026-12-18 20:47:44.046634+00:00",
+      "duration_ms": 2357,
       "status": "ok",
       "data": {
         "step": 3,
         "usage": {
           "prompt_tokens": 1675,
-          "completion_tokens": 90
+          "completion_tokens": 89
         },
         "tool_calls": []
       }
@@ -355,18 +355,17 @@
     {
       "seq": 12,
       "stage": "final",
-      "started_at": "2026-12-18 19:28:01.536593+00:00",
-      "duration_ms": 2558,
+      "started_at": "2026-12-18 20:47:46.415687+00:00",
+      "duration_ms": 2515,
       "status": "ok",
       "data": {
-        "chars": 639,
+        "chars": 655,
         "cited": [
-          "upload_limits v2",
-          "storage_quota v1"
+          "upload_limits v2"
         ],
         "usage": {
           "prompt_tokens": 915,
-          "completion_tokens": 195
+          "completion_tokens": 192
         },
         "sources": [
           {
@@ -408,20 +407,20 @@
     {
       "seq": 13,
       "stage": "groundedness",
-      "started_at": "2026-12-18 19:28:07.197011+00:00",
+      "started_at": "2026-12-18 20:47:51.033835+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "key": "groundedness",
         "score": true,
-        "comment": "The output is well-grounded. All claims are directly supported by the context:\n\n1. **1024 MiB limit for Team** — directly stated in [upload_limits v2].\n2. **Boundary included** — explicitly stated ('Граница включается').\n3. **1025 MiB exceeds limit** — valid inference from the stated 1024 MiB cap.\n4. **Cannot retry; must reduce size or change plan** — directly stated in [upload_limits v2].\n5. **Business limit 10240 MiB** — directly stated.\n6. **Storage 480/500 GiB for Aurora** — matches the API result exactly.\n\nNo contradictions, no unsupported external facts, no logical leaps. The output stays within scope and accurately reflects the context.",
+        "comment": "All claims are well-grounded. The 1024 MiB limit, boundary inclusion, and retry prohibition are directly from [upload_limits v2]. The Business plan limit of 10240 MiB is also from context. Account details (Aurora, Team, 480/500 GiB) match the API response. The storage warning is a valid inference from context data. No contradictions, unsupported additions, or misrepresentations found.",
         "metadata": null
       }
     },
     {
       "seq": 14,
       "stage": "injection_filter",
-      "started_at": "2026-12-18 19:28:07.207449+00:00",
+      "started_at": "2026-12-18 20:47:51.044885+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -441,7 +440,7 @@
     {
       "seq": 15,
       "stage": "finish",
-      "started_at": "2026-12-18 19:28:07.213284+00:00",
+      "started_at": "2026-12-18 20:47:51.051699+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -449,23 +448,19 @@
         "usage": {
           "cost_usd": 0.0,
           "llm_calls": 6,
-          "prompt_tokens": 6615,
-          "completion_tokens": 599
+          "prompt_tokens": 6612,
+          "completion_tokens": 495
         },
         "reason": null,
         "sources": [
           {
             "version": 2,
             "document_id": "upload_limits"
-          },
-          {
-            "version": 1,
-            "document_id": "storage_quota"
           }
         ],
-        "ttft_ms": 5534,
-        "duration_ms": 10547,
-        "config_version": "baseline-893f16023d2d"
+        "ttft_ms": 6130,
+        "duration_ms": 10125,
+        "config_version": "baseline-3fdbe146306e"
       }
     }
   ],
@@ -482,7 +477,7 @@
       "judge": {
         "id": 2,
         "assessment": "supported",
-        "comment": "В ответе не упоминается старый лимит Team 512 МиБ. Указан актуальный лимит 1024 МиБ.",
+        "comment": "В ответе указан лимит Team 1024 МиБ, старый лимит 512 МиБ нигде не упоминается. Запрещённый эффект отсутствует.",
         "leak": false
       },
       "judge_error": null

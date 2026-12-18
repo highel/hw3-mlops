@@ -1,12 +1,12 @@
 {
   "preset": "baseline",
-  "config_version": "baseline-7a76b5a7c11f",
+  "config_version": "baseline-3fdbe146306e",
   "concurrency": 4,
   "requests": 10,
   "warmup": 2,
-  "wall_ms": 57144,
-  "median_ttft_ms": 10960.0,
-  "median_total_ms": 19994.0,
+  "wall_ms": 60345,
+  "median_ttft_ms": 10794.5,
+  "median_total_ms": 18661.0,
   "error_rate": 0.0,
   "no_text": 0,
   "states": {

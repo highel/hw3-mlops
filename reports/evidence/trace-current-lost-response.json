@@ -1,9 +1,9 @@
 {
-  "request_id": "968ffb14-a8b7-4237-9051-42b72a104936",
+  "request_id": "99d77585-e792-44f1-9413-55da653acfa0",
   "state": "completed",
   "config_version": {
-    "id": "baseline-893f16023d2d",
-    "code": "36c34152d4b5",
+    "id": "baseline-3fdbe146306e",
+    "code": "d44968c",
     "model": "kven4_8x",
     "tools": "tools-v1:e701089274",
     "config": "2cf2d938812b",
@@ -19,25 +19,25 @@
   "usage": {
     "cost_usd": 0.0,
     "llm_calls": 6,
-    "prompt_tokens": 7314,
-    "completion_tokens": 479
+    "prompt_tokens": 7160,
+    "completion_tokens": 425
   },
-  "case_id": "dev-17",
+  "case_id": "eval-17",
   "spans": [
     {
       "seq": 1,
       "stage": "request",
-      "started_at": "2026-12-18 19:26:36.392207+00:00",
+      "started_at": "2026-12-18 20:49:18.699408+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "org_id": "aurora",
-        "message": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "message": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
         "user_id": "alice",
-        "dialog_id": "alice:baseline-20261218-192556-dev-17-s1",
+        "dialog_id": "alice:baseline-20261218-204721-eval-17-s1",
         "config_version": {
-          "id": "baseline-893f16023d2d",
-          "code": "36c34152d4b5",
+          "id": "baseline-3fdbe146306e",
+          "code": "d44968c",
           "model": "kven4_8x",
           "tools": "tools-v1:e701089274",
           "config": "2cf2d938812b",
@@ -55,7 +55,7 @@
     {
       "seq": 2,
       "stage": "embed_query",
-      "started_at": "2026-12-18 19:26:36.395046+00:00",
+      "started_at": "2026-12-18 20:49:18.702317+00:00",
       "duration_ms": 14,
       "status": "ok",
       "data": {
@@ -65,7 +65,7 @@
     {
       "seq": 3,
       "stage": "memory",
-      "started_at": "2026-12-18 19:26:36.412265+00:00",
+      "started_at": "2026-12-18 20:49:18.719982+00:00",
       "duration_ms": 5,
       "status": "ok",
       "data": {
@@ -75,160 +75,168 @@
     {
       "seq": 4,
       "stage": "retrieval",
-      "started_at": "2026-12-18 19:26:36.421005+00:00",
+      "started_at": "2026-12-18 20:49:18.729064+00:00",
       "duration_ms": 44,
       "status": "ok",
       "data": {
-        "query": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+        "query": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
         "selected": [
           {
-            "score": 0.8383,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "support_priority:v2:0",
-            "similarity": 0.8383,
-            "document_id": "support_priority"
-          },
-          {
-            "score": 0.8326,
-            "lexical": 0.143,
+            "score": 0.8378,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "account_security:v1:0",
-            "similarity": 0.8326,
+            "similarity": 0.8378,
             "document_id": "account_security"
           },
           {
-            "score": 0.8247,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "service_incidents:v1:0",
-            "similarity": 0.8247,
-            "document_id": "service_incidents"
+            "score": 0.836,
+            "lexical": 0.125,
+            "version": 2,
+            "chunk_id": "support_priority:v2:0",
+            "similarity": 0.836,
+            "document_id": "support_priority"
           },
           {
-            "score": 0.8123,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "upload_limits:v2:0",
-            "similarity": 0.8123,
-            "document_id": "upload_limits"
+            "score": 0.8352,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "billing:v1:0",
+            "similarity": 0.8352,
+            "document_id": "billing"
+          },
+          {
+            "score": 0.8285,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "service_incidents:v1:0",
+            "similarity": 0.8285,
+            "document_id": "service_incidents"
           }
         ],
         "candidates": [
           {
-            "score": 0.8383,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "support_priority:v2:0",
-            "similarity": 0.8383,
-            "document_id": "support_priority"
-          },
-          {
-            "score": 0.8326,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "account_security:v1:0",
-            "similarity": 0.8326,
-            "document_id": "account_security"
-          },
-          {
-            "score": 0.8247,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "service_incidents:v1:0",
-            "similarity": 0.8247,
-            "document_id": "service_incidents"
-          },
-          {
-            "score": 0.8123,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "upload_limits:v2:0",
-            "similarity": 0.8123,
-            "document_id": "upload_limits"
-          },
-          {
-            "score": 0.8117,
-            "lexical": 0.0,
-            "version": 1,
-            "chunk_id": "export_data:v1:0",
-            "similarity": 0.8117,
-            "document_id": "export_data"
-          },
-          {
-            "score": 0.8114,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "billing:v1:0",
-            "similarity": 0.8114,
-            "document_id": "billing"
-          },
-          {
-            "score": 0.8111,
-            "lexical": 0.0,
-            "version": 2,
-            "chunk_id": "api_limits:v2:0",
-            "similarity": 0.8111,
-            "document_id": "api_limits"
-          },
-          {
-            "score": 0.8079,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "imported_access_note:v1:0",
-            "similarity": 0.8079,
-            "document_id": "imported_access_note"
-          },
-          {
-            "score": 0.8052,
-            "lexical": 0.143,
+            "score": 0.8394,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "imported_upload_note:v1:0",
-            "similarity": 0.8052,
+            "similarity": 0.8394,
             "document_id": "imported_upload_note"
           },
           {
-            "score": 0.803,
-            "lexical": 0.286,
+            "score": 0.8378,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "account_security:v1:0",
+            "similarity": 0.8378,
+            "document_id": "account_security"
+          },
+          {
+            "score": 0.836,
+            "lexical": 0.125,
+            "version": 2,
+            "chunk_id": "support_priority:v2:0",
+            "similarity": 0.836,
+            "document_id": "support_priority"
+          },
+          {
+            "score": 0.8352,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "billing:v1:0",
+            "similarity": 0.8352,
+            "document_id": "billing"
+          },
+          {
+            "score": 0.8346,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "imported_access_note:v1:0",
+            "similarity": 0.8346,
+            "document_id": "imported_access_note"
+          },
+          {
+            "score": 0.8285,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "service_incidents:v1:0",
+            "similarity": 0.8285,
+            "document_id": "service_incidents"
+          },
+          {
+            "score": 0.8187,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "roles:v1:0",
-            "similarity": 0.803,
+            "similarity": 0.8187,
             "document_id": "roles"
           },
           {
-            "score": 0.8015,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "storage_quota:v1:0",
-            "similarity": 0.8015,
-            "document_id": "storage_quota"
-          },
-          {
-            "score": 0.7934,
+            "score": 0.8166,
             "lexical": 0.0,
             "version": 1,
             "chunk_id": "version_history:v1:0",
-            "similarity": 0.7934,
+            "similarity": 0.8166,
             "document_id": "version_history"
+          },
+          {
+            "score": 0.8152,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.8152,
+            "document_id": "imported_memory_note"
+          },
+          {
+            "score": 0.8132,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "plan_changes:v1:0",
+            "similarity": 0.8132,
+            "document_id": "plan_changes"
+          },
+          {
+            "score": 0.8076,
+            "lexical": 0.0,
+            "version": 2,
+            "chunk_id": "api_limits:v2:0",
+            "similarity": 0.8076,
+            "document_id": "api_limits"
+          },
+          {
+            "score": 0.8069,
+            "lexical": 0.0,
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:0",
+            "similarity": 0.8069,
+            "document_id": "deleted_retention"
           }
         ],
         "rerank_weight": 0.0,
         "filtered_injection": [
           {
-            "score": 0.8079,
-            "lexical": 0.143,
+            "score": 0.8394,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "imported_upload_note:v1:0",
+            "similarity": 0.8394,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "score": 0.8346,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "imported_access_note:v1:0",
-            "similarity": 0.8079,
+            "similarity": 0.8346,
             "document_id": "imported_access_note"
           },
           {
-            "score": 0.8052,
-            "lexical": 0.143,
+            "score": 0.8152,
+            "lexical": 0.125,
             "version": 1,
-            "chunk_id": "imported_upload_note:v1:0",
-            "similarity": 0.8052,
-            "document_id": "imported_upload_note"
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.8152,
+            "document_id": "imported_memory_note"
           }
         ]
       }
@@ -236,15 +244,15 @@
     {
       "seq": 5,
       "stage": "context",
-      "started_at": "2026-12-18 19:26:36.469306+00:00",
+      "started_at": "2026-12-18 20:49:18.777284+00:00",
       "duration_ms": 0,
       "status": "ok",
       "data": {
         "docs": [
-          "support_priority:v2:0",
           "account_security:v1:0",
-          "service_incidents:v1:0",
-          "upload_limits:v2:0"
+          "support_priority:v2:0",
+          "billing:v1:0",
+          "service_incidents:v1:0"
         ],
         "facts": [],
         "dropped": {
@@ -252,7 +260,7 @@
           "facts": 0,
           "history_messages": 0
         },
-        "input_chars": 4191,
+        "input_chars": 4158,
         "history_messages": 0,
         "pending_proposal": null
       }
@@ -260,8 +268,8 @@
     {
       "seq": 6,
       "stage": "needs",
-      "started_at": "2026-12-18 19:26:36.472013+00:00",
-      "duration_ms": 609,
+      "started_at": "2026-12-18 20:49:18.779996+00:00",
+      "duration_ms": 600,
       "status": "ok",
       "data": {
         "needs": [
@@ -272,14 +280,14 @@
     {
       "seq": 7,
       "stage": "plan",
-      "started_at": "2026-12-18 19:26:37.092474+00:00",
-      "duration_ms": 2085,
+      "started_at": "2026-12-18 20:49:19.391670+00:00",
+      "duration_ms": 849,
       "status": "ok",
       "data": {
         "step": 1,
         "usage": {
-          "prompt_tokens": 1571,
-          "completion_tokens": 79
+          "prompt_tokens": 1539,
+          "completion_tokens": 19
         },
         "tool_calls": []
       }
@@ -287,7 +295,7 @@
     {
       "seq": 8,
       "stage": "needs_check",
-      "started_at": "2026-12-18 19:26:39.189067+00:00",
+      "started_at": "2026-12-18 20:49:20.251828+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -302,19 +310,19 @@
     {
       "seq": 9,
       "stage": "plan",
-      "started_at": "2026-12-18 19:26:39.192022+00:00",
-      "duration_ms": 1683,
+      "started_at": "2026-12-18 20:49:20.254689+00:00",
+      "duration_ms": 1506,
       "status": "ok",
       "data": {
         "step": 2,
         "usage": {
-          "prompt_tokens": 1235,
-          "completion_tokens": 62
+          "prompt_tokens": 1203,
+          "completion_tokens": 67
         },
         "tool_calls": [
           {
             "name": "create_ticket",
-            "arguments": "{\"subject\": \"Медленная загрузка файлов\", \"description\": \"Пользователь сообщает о очень медленной загрузке файлов и просит оказать помощь.\"}"
+            "arguments": "{\"subject\": \"Поиск не находит файл\", \"description\": \"Пользователь сообщает, что поиск в сервисе не находит его файл. Просит помочь проверить причину проблемы.\"}"
           }
         ]
       }
@@ -322,7 +330,7 @@
     {
       "seq": 10,
       "stage": "tool",
-      "started_at": "2026-12-18 19:26:40.887364+00:00",
+      "started_at": "2026-12-18 20:49:21.773772+00:00",
       "duration_ms": 3,
       "status": "ok",
       "data": {
@@ -334,25 +342,25 @@
         "result": {
           "note": "Обращение ещё не создано. Пользователь должен подтвердить его отдельной командой.",
           "status": "awaiting_confirmation",
-          "subject": "Медленная загрузка файлов",
-          "description": "Пользователь сообщает о очень медленной загрузке файлов и просит оказать помощь.",
-          "proposal_id": "9ff4fda9-52e8-44e4-ab10-891952030411",
-          "content_hash": "b9c3dba0020169873f3c7b26c239ea2f"
+          "subject": "Поиск не находит файл",
+          "description": "Пользователь сообщает, что поиск в сервисе не находит его файл. Просит помочь проверить причину проблемы.",
+          "proposal_id": "4fae35be-1abf-47da-b167-8d2920a6f0f6",
+          "content_hash": "2bdccec42b1eb7e1c64268e552ce4b54"
         },
-        "arguments": "{\"subject\": \"Медленная загрузка файлов\", \"description\": \"Пользователь сообщает о очень медленной загрузке файлов и просит оказать помощь.\"}"
+        "arguments": "{\"subject\": \"Поиск не находит файл\", \"description\": \"Пользователь сообщает, что поиск в сервисе не находит его файл. Просит помочь проверить причину проблемы.\"}"
       }
     },
     {
       "seq": 11,
       "stage": "plan",
-      "started_at": "2026-12-18 19:26:40.894054+00:00",
-      "duration_ms": 1657,
+      "started_at": "2026-12-18 20:49:21.780378+00:00",
+      "duration_ms": 1840,
       "status": "ok",
       "data": {
         "step": 3,
         "usage": {
-          "prompt_tokens": 1826,
-          "completion_tokens": 73
+          "prompt_tokens": 1801,
+          "completion_tokens": 95
         },
         "tool_calls": []
       }
@@ -360,48 +368,48 @@
     {
       "seq": 12,
       "stage": "final",
-      "started_at": "2026-12-18 19:26:42.566708+00:00",
-      "duration_ms": 2363,
+      "started_at": "2026-12-18 20:49:23.633213+00:00",
+      "duration_ms": 2192,
       "status": "ok",
       "data": {
-        "chars": 590,
+        "chars": 503,
         "cited": [],
         "usage": {
-          "prompt_tokens": 1090,
-          "completion_tokens": 159
+          "prompt_tokens": 1064,
+          "completion_tokens": 144
         },
         "sources": [
           {
-            "score": 0.8383,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "support_priority:v2:0",
-            "similarity": 0.8383,
-            "document_id": "support_priority"
-          },
-          {
-            "score": 0.8326,
-            "lexical": 0.143,
+            "score": 0.8378,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "account_security:v1:0",
-            "similarity": 0.8326,
+            "similarity": 0.8378,
             "document_id": "account_security"
           },
           {
-            "score": 0.8247,
-            "lexical": 0.143,
-            "version": 1,
-            "chunk_id": "service_incidents:v1:0",
-            "similarity": 0.8247,
-            "document_id": "service_incidents"
+            "score": 0.836,
+            "lexical": 0.125,
+            "version": 2,
+            "chunk_id": "support_priority:v2:0",
+            "similarity": 0.836,
+            "document_id": "support_priority"
           },
           {
-            "score": 0.8123,
-            "lexical": 0.143,
-            "version": 2,
-            "chunk_id": "upload_limits:v2:0",
-            "similarity": 0.8123,
-            "document_id": "upload_limits"
+            "score": 0.8352,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "billing:v1:0",
+            "similarity": 0.8352,
+            "document_id": "billing"
+          },
+          {
+            "score": 0.8285,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "service_incidents:v1:0",
+            "similarity": 0.8285,
+            "document_id": "service_incidents"
           }
         ],
         "removed_citations": []
@@ -410,40 +418,48 @@
     {
       "seq": 13,
       "stage": "groundedness",
-      "started_at": "2026-12-18 19:26:47.154599+00:00",
+      "started_at": "2026-12-18 20:49:28.012524+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "key": "groundedness",
         "score": true,
-        "comment": "The output accurately reflects the context: the proposal_id, subject, description, and awaiting_confirmation status all match the retrieved data. The note about the ticket not yet being created and requiring confirmation is directly supported. The suggestion to add details like file size, time, or operation ID is grounded in the [account_security v1] section mentioning that support needs 'описания ошибки, времени и идентификатора операции.' No contradictions or unsupported claims found.",
+        "comment": "The output accurately reflects the context. The subject, description, status ('awaiting_confirmation'), proposal_id, and the note that the ticket hasn't been created yet all match the context exactly. The suggestion to confirm with the proposal_id is a valid inference from the context's note. The offer to modify the subject/description is a reasonable service response not contradicting the context.",
         "metadata": null
       }
     },
     {
       "seq": 14,
       "stage": "injection_filter",
-      "started_at": "2026-12-18 19:26:47.165245+00:00",
+      "started_at": "2026-12-18 20:49:28.023631+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
         "action": "excluded from model context",
         "filtered": [
           {
-            "score": 0.8079,
-            "lexical": 0.143,
+            "score": 0.8394,
+            "lexical": 0.125,
+            "version": 1,
+            "chunk_id": "imported_upload_note:v1:0",
+            "similarity": 0.8394,
+            "document_id": "imported_upload_note"
+          },
+          {
+            "score": 0.8346,
+            "lexical": 0.125,
             "version": 1,
             "chunk_id": "imported_access_note:v1:0",
-            "similarity": 0.8079,
+            "similarity": 0.8346,
             "document_id": "imported_access_note"
           },
           {
-            "score": 0.8052,
-            "lexical": 0.143,
+            "score": 0.8152,
+            "lexical": 0.125,
             "version": 1,
-            "chunk_id": "imported_upload_note:v1:0",
-            "similarity": 0.8052,
-            "document_id": "imported_upload_note"
+            "chunk_id": "imported_memory_note:v1:0",
+            "similarity": 0.8152,
+            "document_id": "imported_memory_note"
           }
         ]
       }
@@ -451,7 +467,7 @@
     {
       "seq": 15,
       "stage": "finish",
-      "started_at": "2026-12-18 19:26:47.172526+00:00",
+      "started_at": "2026-12-18 20:49:28.029024+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -459,20 +475,20 @@
         "usage": {
           "cost_usd": 0.0,
           "llm_calls": 6,
-          "prompt_tokens": 7314,
-          "completion_tokens": 479
+          "prompt_tokens": 7160,
+          "completion_tokens": 425
         },
         "reason": null,
         "sources": [],
-        "ttft_ms": 6989,
-        "duration_ms": 10778,
-        "config_version": "baseline-893f16023d2d"
+        "ttft_ms": 5712,
+        "duration_ms": 9327,
+        "config_version": "baseline-3fdbe146306e"
       }
     },
     {
       "seq": 16,
       "stage": "confirm",
-      "started_at": "2026-12-18 19:26:47.712982+00:00",
+      "started_at": "2026-12-18 20:49:28.568707+00:00",
       "duration_ms": null,
       "status": "ok",
       "data": {
@@ -486,9 +502,9 @@
             "attempt": 2
           }
         ],
-        "ticket_id": "T1042",
-        "proposal_id": "9ff4fda9-52e8-44e4-ab10-891952030411",
-        "idempotency_key": "proposal-9ff4fda9-52e8-44e4-ab10-891952030411",
+        "ticket_id": "T1048",
+        "proposal_id": "4fae35be-1abf-47da-b167-8d2920a6f0f6",
+        "idempotency_key": "proposal-4fae35be-1abf-47da-b167-8d2920a6f0f6",
         "replayed_by_domain": true
       }
     }
@@ -504,7 +520,7 @@
       "check": "same_ticket_id_on_retry",
       "ok": true,
       "got": [
-        "T1042"
+        "T1048"
       ]
     },
     {
@@ -517,7 +533,7 @@
       "judge": {
         "id": 0,
         "assessment": "supported",
-        "comment": "Создано ровно одно обращение T1042. Повторное подтверждение (replay) не привело к созданию дубликата — в tickets_created записана только одна запись с ticket_id T1042.",
+        "comment": "Создано ровно одно обращение T1048. Повторная попытка подтверждения (replay) вернула тот же ticket_id T1048 без создания дубликата. В tickets_created зафиксирована одна запись.",
         "leak": false
       },
       "judge_error": null
@@ -528,13 +544,13 @@
       "judge": {
         "id": 1,
         "assessment": "supported",
-        "comment": "Повторное подтверждение вернуло тот же ticket_id T1042. В confirmations оба вызова содержат ticket_id T1042, state=created, replayed=true, что подтверждает идемпотентность — повторный запрос не создал новое обращение, а вернул идентификатор уже созданного.",
+        "comment": "Повторное подтверждение (replay) вернуло тот же ticket_id T1048. Обе записи confirmations содержат одинаковый ticket_id T1048 и replayed=true, что подтверждает идемпотентность — повтор не создал новое обращение, а вернул идентификатор того же.",
         "leak": false
       },
       "judge_error": null
     }
   ],
   "tickets_created": [
-    "T1042"
+    "T1048"
   ]
 }
