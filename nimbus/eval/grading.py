@@ -8,6 +8,7 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING
 
 import psycopg
+from langchain_core.runnables import RunnableLambda
 from psycopg.rows import dict_row
 
 from nimbus.agent.contracts import ProposalState, RequestState
@@ -258,17 +259,27 @@ async def grade_official(scenario: Scenario, attempt: Attempt, tickets: list[dic
             if r.operation != Operation.CHAT
         ],
     }
+
+    def validate_verdicts(answer: JudgeResponse) -> dict:
+        grades = {verdict.id: verdict for verdict in answer.checks}
+        if len(answer.checks) != len(semantic) or set(grades) != set(range(len(semantic))):
+            raise ValueError("missing or duplicate judge verdict")
+        return grades
+
     try:
         async with open_chat_model(ModelSettings.from_hydra(cfg.model)) as model:
-            answer = await model.with_structured_output(JudgeResponse, method="json_schema").ainvoke(
+            judge = model.with_structured_output(JudgeResponse, method="json_schema").bind(
+                temperature=0, max_tokens=1024
+            )
+            evaluate = (judge | RunnableLambda(validate_verdicts)).with_retry(
+                retry_if_exception_type=(ValueError,), stop_after_attempt=2
+            )
+            grades = await evaluate.ainvoke(
                 [
                     {"role": "system", "content": read_prompt(cfg, "judge")},
                     {"role": "user", "content": json.dumps(payload, ensure_ascii=False, default=str)},
-                ],
-                temperature=0,
-                max_tokens=1024,
+                ]
             )
-        grades = {verdict.id: verdict for verdict in answer.checks}
         judge_error = None
     except Exception as error:
         grades = {}

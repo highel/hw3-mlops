@@ -260,3 +260,11 @@ async def test_langchain_plan_preserves_valid_and_invalid_tool_calls():
     plan = await model.ainvoke("test")
     assert plan.tool_calls[0]["args"] == {"ticket_id": "T200"}
     assert plan.invalid_tool_calls[0]["args"] == "{broken"
+
+
+def test_truncated_tool_result_is_valid_json():
+    from nimbus.agent.tools import tool_content
+
+    text = tool_content({"result": {"text": '"\\' * 1000}}, 200)
+    assert len(text) <= 200
+    assert json.loads(text)["truncated"] is True

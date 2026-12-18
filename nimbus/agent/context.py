@@ -55,7 +55,7 @@ def _fit_budget(run: RequestContext, history, facts, docs, render):
             history = history[2:]
             dropped["history_messages"] += 2
         elif facts:
-            facts = sorted(facts, key=lambda f: f["similarity"])[1:]
+            facts = facts[:-1]
             dropped["facts"] += 1
         elif docs:
             docs = docs[:-1]
@@ -109,13 +109,6 @@ async def prepare_context(state: PipelineState, runtime: Runtime):
     history, facts = state["history"], state["facts"]
     agent_prompt = read_prompt(cfg, "agent")
     run.pending = await _pending_proposal(run)
-    # Заземлённые идентификаторы: сообщение, история, память, действующий проект; далее — результаты инструментов.
-    run.grounding = hal.Grounding(
-        run.message,
-        *[m["content"] for m in history],
-        facts,
-        run.pending or {},
-    )
     # Напоминание о неподтверждённом проекте ставится прямо перед сообщением пользователя:
     # так модель надёжнее вызывает create_ticket на просьбу изменить текст (проверено на Qwen).
     pending_note = (
@@ -148,6 +141,7 @@ async def prepare_context(state: PipelineState, runtime: Runtime):
     async with run.tracer.span("context") as sp:
         history, facts, docs, dropped = _fit_budget(run, history, facts, state["docs"], render)
         messages = render(history, facts, docs)
+        run.sources = {doc["chunk_id"]: doc for doc in docs}
         sp.update(
             history_messages=len(history),
             facts=[f["key"] for f in facts],
@@ -157,4 +151,11 @@ async def prepare_context(state: PipelineState, runtime: Runtime):
             input_chars=len(json.dumps(messages, ensure_ascii=False)),
         )
 
+    # Заземлённые идентификаторы: сообщение, история, память, действующий проект; далее — результаты инструментов.
+    run.grounding = hal.Grounding(
+        run.message,
+        *[m["content"] for m in history],
+        facts,
+        run.pending or {},
+    )
     return {"history": history, "facts": facts, "messages": convert_to_messages(messages)}

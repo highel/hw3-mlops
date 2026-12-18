@@ -127,7 +127,15 @@ def tool_content(artifact: ToolArtifact, max_chars: int) -> str:
         **{k: v for k, v in artifact.items() if k not in ("sources", "filtered", "limit_exceeded")},
     }
     content = json.dumps(payload, ensure_ascii=False, default=str)
-    return content if len(content) <= max_chars else content[: max_chars - 20] + '..."truncated"}'
+    if len(content) <= max_chars:
+        return content
+    summary = {"ok": payload["ok"], "truncated": True, "preview": ""}
+    overhead = len(json.dumps(summary, ensure_ascii=False))
+    if max_chars < overhead:
+        return "{}" if max_chars >= 2 else ""
+    # Символы кавычек и обратной косой черты могут занимать два символа при повторном кодировании.
+    summary["preview"] = content[: (max_chars - overhead) // 2]
+    return json.dumps(summary, ensure_ascii=False)
 
 
 def tool_schemas_fingerprint(service_ids: list[str]) -> str:

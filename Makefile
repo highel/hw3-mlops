@@ -3,7 +3,7 @@ CONCURRENCY ?= 1
 CASES ?=
 DATASET ?= eval
 DC = docker compose
-DCT = docker compose -f docker-compose.test.yml
+DCT = docker compose -p $(if $(COMPOSE_PROJECT_NAME),$(COMPOSE_PROJECT_NAME)-contract,nimbusdesk-oper-contract) -f docker-compose.test.yml
 GIT_SHA := $(shell git rev-parse --short HEAD 2>/dev/null || (find nimbus -type f \( -name "*.py" -o -name "*.sql" \) -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12))
 export GIT_SHA
 export HOST_UID := $(shell id -u)
@@ -23,7 +23,7 @@ up: ## Собрать и запустить стенд (CONFIG=baseline|candidat
 	CONFIG=$(CONFIG) $(DC) up -d --build --wait --remove-orphans
 	@$(DC) ps
 
-health: ## Postgres, pgvector, NimbusDesk API, эмбеддинги и доступность LLM
+health: ## Postgres, Qdrant, NimbusDesk API, эмбеддинги и доступность LLM
 	@curl -fsS "http://127.0.0.1:18000/health?deep=true" | python3 -m json.tool
 
 seed: ## Загрузить аккаунты, статусы, обращения и корпус (повтор сохраняет созданные обращения)
