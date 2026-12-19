@@ -14,27 +14,32 @@ class PostgresTraceRepository:
     async def append(
         self,
         request_id: UUID,
-        seq: int,
         stage: str,
         started_at: datetime,
         duration_ms: int | None,
         status: str,
         data: dict,
-    ) -> None:
-        async with self._pool.connection() as conn:
-            await conn.execute(
-                "INSERT INTO trace_spans (request_id, seq, stage, started_at, duration_ms, status, data) "
-                "VALUES (%s,%s,%s,%s,%s,%s,%s::jsonb)",
+    ) -> int:
+        async with self._pool.connection() as conn, conn.transaction():
+            # Чат и параллельные подтверждения продолжают одну трассу.
+            # Следующий запрос видит записи предыдущего владельца блокировки.
+            await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (str(request_id),))
+            cursor = await conn.execute(
+                """INSERT INTO trace_spans (request_id, seq, stage, started_at, duration_ms, status, data)
+                   SELECT %s, coalesce(max(seq), 0) + 1, %s, %s, %s, %s, %s::jsonb
+                   FROM trace_spans WHERE request_id = %s RETURNING seq""",
                 (
                     request_id,
-                    seq,
                     stage,
                     started_at,
                     duration_ms,
                     status,
                     json.dumps(data, ensure_ascii=False, default=str),
+                    request_id,
                 ),
             )
+            row = await cursor.fetchone()
+            return row["seq"]
 
     async def list_spans(self, request_id: UUID) -> list[dict]:
         async with self._pool.connection() as conn:
@@ -45,12 +50,3 @@ class PostgresTraceRepository:
                     (request_id,),
                 )
             ).fetchall()
-
-    async def last_sequence(self, request_id: UUID) -> int:
-        async with self._pool.connection() as conn:
-            row = await (
-                await conn.execute(
-                    "SELECT coalesce(max(seq),0) AS m FROM trace_spans WHERE request_id=%s", (request_id,)
-                )
-            ).fetchone()
-        return row["m"]

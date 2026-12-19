@@ -1,5 +1,6 @@
 """Репозиторий версионируемой памяти на основе PostgreSQL и Qdrant."""
 
+import asyncio
 from uuid import uuid4
 
 from psycopg_pool import AsyncConnectionPool
@@ -153,7 +154,9 @@ class IndexedMemoryRepository:
         lex: dict[str, float] = {}
         if mcfg.hybrid:
             ids = list(facts)
-            scores = bm25(query, [f"{facts[i]['key']} {facts[i]['value']}" for i in ids])
+            scores = await asyncio.to_thread(
+                bm25, query, [f"{facts[i]['key']} {facts[i]['value']}" for i in ids]
+            )
             lex = {i: s for i, s in zip(ids, scores, strict=True) if s > 0}
         lexical_rank = sorted(lex, key=lex.get, reverse=True)
         fused = rrf(vector_rank, lexical_rank, k=mcfg.rrf_k)

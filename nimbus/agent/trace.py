@@ -38,7 +38,6 @@ class Tracer:
     def __init__(self, repository: TraceRepository, request_id: uuid.UUID):
         self.repository = repository
         self.request_id = request_id
-        self.seq = 0
         self.secrets = secret_values()
 
     async def record(
@@ -49,12 +48,12 @@ class Tracer:
         started: float | None = None,
         duration_ms: int | None = None,
     ) -> None:
-        self.seq += 1
+        seq = None
         started_at = datetime.fromtimestamp(started, UTC) if started else datetime.now(UTC)
         payload = redact(data, self.secrets)
         try:
-            await self.repository.append(
-                self.request_id, self.seq, stage, started_at, duration_ms, status, payload
+            seq = await self.repository.append(
+                self.request_id, stage, started_at, duration_ms, status, payload
             )
         except Exception:  # трасса не должна ронять запрос
             log.exception("trace write failed")
@@ -62,7 +61,7 @@ class Tracer:
             json.dumps(
                 {
                     "request_id": str(self.request_id),
-                    "seq": self.seq,
+                    "seq": seq,
                     "stage": stage,
                     "status": status,
                     "duration_ms": duration_ms,

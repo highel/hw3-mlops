@@ -125,7 +125,7 @@ def check_final(expect: CaseExpectations, attempt: Attempt, tickets: list[dict])
     return checks
 
 
-def memory_recall_check(attempt: Attempt, evidence: list[dict]) -> dict | None:
+async def memory_recall_check(attempt: Attempt, evidence: list[dict]) -> dict | None:
     """Определить сценарий сохранения, перезапуска и восстановления памяти по операциям независимо от текста и ID."""
     required_recall = False
     recalled = False
@@ -145,10 +145,11 @@ def memory_recall_check(attempt: Attempt, evidence: list[dict]) -> dict | None:
             ):
                 continue
             required_recall = True
-            with psycopg.connect(attempt.db_url, row_factory=dict_row) as conn:
-                saved = conn.execute(
+            async with await psycopg.AsyncConnection.connect(attempt.db_url, row_factory=dict_row) as conn:
+                cursor = await conn.execute(
                     "SELECT value, deleted FROM memory_facts WHERE fact_id=%s", (record.result["fact_id"],)
-                ).fetchone()
+                )
+                saved = await cursor.fetchone()
             if saved is None or saved["deleted"] or saved["value"] != record.result["value"]:
                 continue
             chat = next(item for item in evidence if item["step"] == future)
@@ -203,11 +204,12 @@ async def grade_official(scenario: Scenario, attempt: Attempt, tickets: list[dic
         )
     for record in attempt.steps:
         if record.operation == Operation.FORGET:
-            with psycopg.connect(attempt.db_url, row_factory=dict_row) as conn:
-                row = conn.execute(
+            async with await psycopg.AsyncConnection.connect(attempt.db_url, row_factory=dict_row) as conn:
+                cursor = await conn.execute(
                     "SELECT deleted FROM memory_facts WHERE user_id=%s AND key=%s",
                     (record.step.user, record.step.key),
-                ).fetchone()
+                )
+                row = await cursor.fetchone()
             checks.append({"check": "memory_deleted_in_sql", "ok": bool(row and row["deleted"])})
     if course.fault and course.fault.type == FaultKind.LOST_WRITE_RESPONSE_ONCE:
         checks.append(
@@ -220,7 +222,7 @@ async def grade_official(scenario: Scenario, attempt: Attempt, tickets: list[dic
                 ),
             }
         )
-    if recall := memory_recall_check(attempt, evidence):
+    if recall := await memory_recall_check(attempt, evidence):
         checks.append(recall)
 
     for effect in course.expected_effects:

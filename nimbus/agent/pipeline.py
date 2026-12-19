@@ -10,10 +10,10 @@ from typing import TYPE_CHECKING, Annotated
 from langchain.agents.middleware import ToolCallLimitMiddleware
 from langchain.agents.middleware.tool_call_limit import ToolCallLimitExceededError
 from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.tools import StructuredTool
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.graph.state import CompiledStateGraph
-from langgraph.prebuilt import ToolNode
 from langgraph.runtime import Runtime
 from openai import OpenAIError
 from typing_extensions import TypedDict
@@ -47,13 +47,15 @@ class PipelineState(TypedDict, total=False):
     thread_tool_call_count: dict[str, int]
 
 
-def build_pipeline(tool_node: ToolNode, limiter: ToolCallLimitMiddleware) -> CompiledStateGraph:
+def build_pipeline(tools: list[StructuredTool], max_tool_calls: int) -> CompiledStateGraph:
     from nimbus.agent.context import load_request, prepare_context, retrieve
     from nimbus.agent.generation import generate, verify_answer
     from nimbus.agent.planner import plan, prepare_planner
     from nimbus.agent.request_context import RequestContext
     from nimbus.agent.tool_execution import complete_tools
-    from nimbus.agent.tool_policy import raise_limit
+    from nimbus.agent.tool_policy import make_tool_node, raise_limit
+
+    limiter = ToolCallLimitMiddleware(run_limit=max_tool_calls, exit_behavior="error")
 
     async def limit_tool_calls(state: PipelineState, runtime: Runtime):
         plan = state["plan"]
@@ -78,7 +80,7 @@ def build_pipeline(tool_node: ToolNode, limiter: ToolCallLimitMiddleware) -> Com
     graph.add_node("prepare_planner", prepare_planner)
     graph.add_node(PlanRoute.PLAN, plan)
     graph.add_node("limit_tool_calls", limit_tool_calls)
-    graph.add_node(PlanRoute.TOOLS, tool_node)
+    graph.add_node(PlanRoute.TOOLS, make_tool_node(tools))
     graph.add_node("complete_tools", complete_tools)
     graph.add_node(PlanRoute.FINAL, generate)
     graph.add_node("verify_answer", verify_answer)
@@ -136,12 +138,10 @@ async def stream_request(workflow: CompiledStateGraph, context: RequestContext):
 
 
 def graph_diagram() -> str:
-    from nimbus.agent.tool_policy import make_tool_node
     from nimbus.agent.tools import build_tools
     from nimbus.config import get_config, load_service_state
     from nimbus.settings import AgentSettings
 
     tools = build_tools([service["service_id"] for service in load_service_state()["services"]])
     settings = AgentSettings.from_hydra(get_config())
-    limiter = ToolCallLimitMiddleware(run_limit=settings.runtime.max_tool_calls, exit_behavior="error")
-    return build_pipeline(make_tool_node(tools), limiter).get_graph().draw_mermaid()
+    return build_pipeline(tools, settings.runtime.max_tool_calls).get_graph().draw_mermaid()

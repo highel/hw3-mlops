@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from psycopg.rows import dict_row
@@ -39,3 +41,13 @@ async def apply_schema(pool: AsyncConnectionPool) -> None:
             await conn.execute(sql)
         finally:
             await conn.execute("SELECT pg_advisory_unlock(424242)")
+
+
+@asynccontextmanager
+async def database_pool(max_size: int = 10) -> AsyncIterator[AsyncConnectionPool]:
+    pool = await open_pool(max_size=max_size)
+    try:
+        await apply_schema(pool)
+        yield pool
+    finally:
+        await pool.close()

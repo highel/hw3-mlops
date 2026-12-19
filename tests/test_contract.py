@@ -1,6 +1,7 @@
 """Контрактные тесты стенда с имитатором модели: доступ, подтверждение, память, повтор после сбоя,
 поток, отмена, бюджеты, RAG и трассы."""
 
+import asyncio
 import json
 import threading
 import time
@@ -13,8 +14,11 @@ from conftest import ADMIN, auth, chat, new_dialog, spans, token
 from nimbus.agent.application.vector_repository import point_id
 from nimbus.agent.infrastructure.repositories.knowledge import KNOWLEDGE, IndexedKnowledgeRepository
 from nimbus.agent.infrastructure.repositories.memory import MEMORY, IndexedMemoryRepository
+from nimbus.agent.infrastructure.repositories.trace import PostgresTraceRepository
+from nimbus.agent.trace import Tracer
 from nimbus.config import load_config
 from nimbus.settings import RetrievalSettings
+from nimbus.storage.db import open_pool
 from nimbus.testing.embeddings import HashEmbeddings
 
 
@@ -34,6 +38,28 @@ def wait_state(stack, login, rid, want, timeout=10):
 def test_health(stack):
     h = httpx.get(stack.agent_url + "/health").json()
     assert h["postgres"] == "ok" and h["qdrant"] == "ok" and h["domain"] == "ok" and h["active_chunks"] > 0
+
+
+def test_domain_requires_credentials(stack):
+    assert httpx.get(stack.domain_url + "/v1/services").status_code == 401
+    assert httpx.get(stack.domain_url + "/admin/tickets", headers=auth("alice")).status_code == 403
+    assert httpx.post(stack.domain_url + "/admin/reset").status_code == 403
+
+
+def test_parallel_trace_writers_continue_existing_sequence(db_url):
+    async def write():
+        async with await open_pool(url=db_url) as pool:
+            traces = PostgresTraceRepository(pool)
+            request_id = uuid.uuid4()
+            await Tracer(traces, request_id).record("start", {})
+            await asyncio.gather(
+                *(Tracer(traces, request_id).record("confirm", {"writer": i}) for i in range(12))
+            )
+            return await traces.list_spans(request_id)
+
+    rows = asyncio.run(write())
+    assert [row["seq"] for row in rows] == list(range(1, 14))
+    assert {row["data"]["writer"] for row in rows[1:]} == set(range(12))
 
 
 def test_stream_events_order_and_source(stack, db):

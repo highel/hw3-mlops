@@ -190,7 +190,7 @@ async def get_ticket(run: RequestContext, a: GetTicketArgs):
 
 
 async def create_ticket(run: RequestContext, a: CreateTicketArgs):
-    """Только подготовка предложения. Запись в NimbusDesk — в nimbus.agent.proposals.confirm."""
+    """Только подготовка предложения. Обращение записывает ConfirmProposal после подтверждения."""
     pid = uuid.uuid4()
     h = content_hash(a.subject, a.description)
     await run.services.proposals.save_new(

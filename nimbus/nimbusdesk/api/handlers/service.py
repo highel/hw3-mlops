@@ -8,8 +8,9 @@ from aiohttp import web
 from dishka import FromDishka
 from operetta.integrations.aiohttp.annotations import FromBody, FromPath
 
-from nimbus.api.auth import identity_from_header, require_admin
+from nimbus.api.auth import AdminAccess
 from nimbus.api.http import RequestError
+from nimbus.config import Identity
 from nimbus.nimbusdesk.api.dto.fault import FaultSet
 from nimbus.nimbusdesk.api.mappers.ticket import ticket_payload
 from nimbus.nimbusdesk.infrastructure.repositories.service_state import ServiceState
@@ -22,23 +23,27 @@ async def health(request: web.Request, state: FromDishka[ServiceState]) -> web.R
     return web.json_response({"status": "ok"})
 
 
-async def get_account(request: web.Request, state: FromDishka[ServiceState]) -> web.Response:
-    actor = identity_from_header(request.headers.get("Authorization"))
+async def get_account(
+    request: web.Request, actor: FromDishka[Identity], state: FromDishka[ServiceState]
+) -> web.Response:
     account = await state.account(actor)
     if account is None:
         raise RequestError(HTTPStatus.NOT_FOUND, "organization not found")
     return web.json_response(account)
 
 
-async def list_services(request: web.Request, state: FromDishka[ServiceState]) -> web.Response:
-    identity_from_header(request.headers.get("Authorization"))
+async def list_services(
+    request: web.Request, _actor: FromDishka[Identity], state: FromDishka[ServiceState]
+) -> web.Response:
     return web.json_response({"services": await state.services()})
 
 
 async def get_status(
-    request: web.Request, service_id: FromPath[str], state: FromDishka[ServiceState]
+    request: web.Request,
+    actor: FromDishka[Identity],
+    service_id: FromPath[str],
+    state: FromDishka[ServiceState],
 ) -> web.Response:
-    actor = identity_from_header(request.headers.get("Authorization"))
     status = await state.status(actor.org_id, service_id)
     if status is None:
         raise RequestError(HTTPStatus.NOT_FOUND, "unknown service")
@@ -46,9 +51,11 @@ async def get_status(
 
 
 async def get_ticket(
-    request: web.Request, ticket_id: FromPath[str], state: FromDishka[ServiceState]
+    request: web.Request,
+    actor: FromDishka[Identity],
+    ticket_id: FromPath[str],
+    state: FromDishka[ServiceState],
 ) -> web.Response:
-    actor = identity_from_header(request.headers.get("Authorization"))
     if not TICKET_RE.fullmatch(ticket_id):
         raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, "bad ticket id")
     row = await state.own_ticket(actor, ticket_id)
@@ -58,21 +65,25 @@ async def get_ticket(
 
 
 async def set_fault(
-    request: web.Request, body: FromBody[FaultSet], state: FromDishka[ServiceState]
+    request: web.Request,
+    _admin: FromDishka[AdminAccess],
+    body: FromBody[FaultSet],
+    state: FromDishka[ServiceState],
 ) -> web.Response:
-    require_admin(request.headers.get("X-Admin-Secret"))
     if not 0 <= body.count <= 100:
         raise RequestError(HTTPStatus.UNPROCESSABLE_ENTITY, "count out of range")
     await state.set_fault(body.mode, body.count)
     return web.json_response({"ok": True, **asdict(body)})
 
 
-async def reset(request: web.Request, state: FromDishka[ServiceState]) -> web.Response:
-    require_admin(request.headers.get("X-Admin-Secret"))
+async def reset(
+    request: web.Request, _admin: FromDishka[AdminAccess], state: FromDishka[ServiceState]
+) -> web.Response:
     await state.reset()
     return web.json_response({"ok": True})
 
 
-async def admin_tickets(request: web.Request, state: FromDishka[ServiceState]) -> web.Response:
-    require_admin(request.headers.get("X-Admin-Secret"))
+async def admin_tickets(
+    request: web.Request, _admin: FromDishka[AdminAccess], state: FromDishka[ServiceState]
+) -> web.Response:
     return web.json_response({"tickets": await state.admin_tickets()})

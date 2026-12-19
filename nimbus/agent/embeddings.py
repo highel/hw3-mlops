@@ -7,6 +7,8 @@ import math
 import os
 import threading
 
+import httpx
+
 from nimbus.agent.application.model_ports import EmbeddingModel
 from nimbus.settings import EmbeddingSettings
 
@@ -15,6 +17,7 @@ class ModelEmbeddings:
     def __init__(self, cfg: EmbeddingSettings):
         self.cfg = cfg
         self.model = cfg.name
+        self.client = None
         self.lock = threading.Lock()
         if cfg.provider == "local":
             import torch
@@ -26,7 +29,9 @@ class ModelEmbeddings:
         else:
             from langchain_openai import OpenAIEmbeddings
 
+            self.client = httpx.AsyncClient(timeout=cfg.request_timeout_s)
             self.encoder = OpenAIEmbeddings(
+                http_async_client=self.client,
                 model=cfg.name,
                 base_url=cfg.base_url,
                 api_key=os.environ.get(cfg.api_key_env) or "none",
@@ -36,7 +41,8 @@ class ModelEmbeddings:
             )
 
     async def aclose(self):
-        pass
+        if self.client is not None:
+            await self.client.aclose()
 
     def _encode(self, texts: list[str]) -> list[list[float]]:
         with self.lock:

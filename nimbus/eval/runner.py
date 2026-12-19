@@ -1,9 +1,11 @@
 """Координация выполнения сценариев и преобразование наблюдений в записи отчёта."""
 
 import time
+from contextlib import aclosing
 
 import httpx
 
+from nimbus.agent.infrastructure.repositories.vectors import QdrantVectorRepository
 from nimbus.eval.attempt import ADMIN, Attempt
 from nimbus.eval.contracts import Operation, Scenario, StepRecord, TraceStage
 from nimbus.eval.grading import check_final, grade_official
@@ -68,10 +70,10 @@ def step_report(record: StepRecord) -> dict:
 async def run_case(stack, db_url, case: Scenario | dict, run_tag: str, embed_model: str, cfg) -> dict:
     if isinstance(case, dict):
         case = parse_case(case)
-    attempt = Attempt(stack, db_url, f"{run_tag}-{case.case_id}", embed_model)
-    await attempt.reset()
-    started = time.monotonic()
-    async with httpx.AsyncClient(timeout=300) as client:
+    async with aclosing(QdrantVectorRepository()) as store, httpx.AsyncClient(timeout=300) as client:
+        attempt = Attempt(stack, db_url, f"{run_tag}-{case.case_id}", store, embed_model)
+        await attempt.reset(client)
+        started = time.monotonic()
         for step in case.steps:
             await attempt.run_step(step, client)
         response = await client.get(stack.domain_url + "/admin/tickets", headers=ADMIN)

@@ -20,11 +20,19 @@ ADMIN = {"X-Admin-Secret": os.environ.get("NIMBUS_ADMIN_SECRET", "")}
 
 
 class Attempt:
-    def __init__(self, stack: LocalStack, db_url: str, prefix: str, embed_model: str = ""):
+    def __init__(
+        self,
+        stack: LocalStack,
+        db_url: str,
+        prefix: str,
+        store: QdrantVectorRepository,
+        embed_model: str = "",
+    ):
         self.stack = stack
         self.db_url = db_url
         self.prefix = prefix
-        self.embed_model = embed_model
+        self.store = store
+        self.collection = store.collection(MEMORY, embed_model)
         self.tokens = {u["login"]: os.environ[u["token_env"]] for u in load_service_state()["users"]}
         self.proposals: list[dict] = []
         self.confirms: list[dict] = []
@@ -34,25 +42,23 @@ class Attempt:
     def authorization(self, user: str) -> dict[str, str]:
         return {"Authorization": f"Bearer {self.tokens[user]}"}
 
-    def spans(self, request_id: str | None) -> list[dict]:
+    async def spans(self, request_id: str | None) -> list[dict]:
         if not request_id:
             return []
-        with psycopg.connect(self.db_url, row_factory=dict_row) as conn:
-            return conn.execute(
+        async with await psycopg.AsyncConnection.connect(self.db_url, row_factory=dict_row) as conn:
+            cursor = await conn.execute(
                 "SELECT seq, stage, status, data FROM trace_spans WHERE request_id=%s ORDER BY seq",
                 (request_id,),
-            ).fetchall()
+            )
+            return await cursor.fetchall()
 
-    async def reset(self):
-        async with httpx.AsyncClient() as client:
-            (await client.post(self.stack.domain_url + "/admin/reset", headers=ADMIN)).raise_for_status()
-        with psycopg.connect(self.db_url) as conn:
-            conn.execute("TRUNCATE memory_facts, proposals")
-        store = QdrantVectorRepository()
-        try:
-            await store.delete_filter(store.collection(MEMORY, self.embed_model), VectorFilter())
-        finally:
-            await store.aclose()
+    async def reset(self, client: httpx.AsyncClient):
+        (
+            await client.post(self.stack.domain_url + "/admin/reset", headers=ADMIN, timeout=5)
+        ).raise_for_status()
+        async with await psycopg.AsyncConnection.connect(self.db_url) as conn:
+            await conn.execute("TRUNCATE memory_facts, proposals")
+        await self.store.delete_filter(self.collection, VectorFilter())
 
     async def run_step(self, step: Step, client: httpx.AsyncClient):
         record = StepRecord(step)
@@ -90,7 +96,7 @@ class Attempt:
         if result["proposal"]:
             self.proposals.append({"user": step.user, "dialog": step.dialog, **result["proposal"]})
         record.response = result
-        record.spans = self.spans(result["request_id"])
+        record.spans = await self.spans(result["request_id"])
         record.checks = check_chat(step.expect, result, record.spans)
 
     async def remember(self, record: StepRecord, client: httpx.AsyncClient) -> None:
@@ -105,19 +111,17 @@ class Attempt:
             record.result = response.json()
 
     async def stale_point(self, step: Step) -> dict | None:
-        with psycopg.connect(self.db_url, row_factory=dict_row) as conn:
-            row = conn.execute(
+        async with await psycopg.AsyncConnection.connect(self.db_url, row_factory=dict_row) as conn:
+            cursor = await conn.execute(
                 "SELECT fact_id, version FROM memory_facts WHERE user_id=%s AND key=%s",
                 (step.user, step.key),
-            ).fetchone()
+            )
+            row = await cursor.fetchone()
         if not row:
             return None
-        store = QdrantVectorRepository()
-        try:
-            collection = store.collection(MEMORY, self.embed_model)
-            return await store.retrieve_point(collection, memory_point_id(row["fact_id"], row["version"]))
-        finally:
-            await store.aclose()
+        return await self.store.retrieve_point(
+            self.collection, memory_point_id(row["fact_id"], row["version"])
+        )
 
     async def forget(self, record: StepRecord, client: httpx.AsyncClient) -> None:
         step = record.step
@@ -131,11 +135,7 @@ class Attempt:
         if step.stale_vector:
             record.checks.append({"check": "stale_vector_captured", "ok": stale is not None})
             if stale:
-                store = QdrantVectorRepository()
-                try:
-                    await store.upsert(store.collection(MEMORY, self.embed_model), [stale])
-                finally:
-                    await store.aclose()
+                await self.store.upsert(self.collection, [stale])
 
     async def fault(self, record: StepRecord, client: httpx.AsyncClient) -> None:
         step = record.step

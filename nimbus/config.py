@@ -39,8 +39,13 @@ def get_config(preset: str | None = None) -> DictConfig:
     return load_config(preset)
 
 
+@lru_cache(maxsize=4)
+def _prompts(directory: Path) -> dict[str, str]:
+    return {path.stem: path.read_bytes().decode("utf-8") for path in directory.glob("*.md")}
+
+
 def read_prompt(cfg: DictConfig | AgentSettings, name: str) -> str:
-    return (ROOT / cfg.app.prompts_dir / f"{name}.md").read_text(encoding="utf-8")
+    return _prompts(ROOT / cfg.app.prompts_dir)[name]
 
 
 def _sha(data: bytes) -> str:
@@ -70,7 +75,7 @@ def config_version(cfg: DictConfig) -> dict:
     # ключи и адреса не входят в отпечаток поведения
     public_cfg["model"].pop("base_url", None)
     public_cfg["model"]["embeddings"].pop("base_url", None)
-    prompts = b"".join(sorted(p.read_bytes() for p in (ROOT / cfg.app.prompts_dir).glob("*.md")))
+    prompts = b"".join(sorted(text.encode() for text in _prompts(ROOT / cfg.app.prompts_dir).values()))
     corpus = (ROOT / cfg.data.knowledge_path).read_bytes()
     service_ids = [item["service_id"] for item in load_service_state(cfg)["services"]]
     parts = {

@@ -14,15 +14,13 @@ import asyncio
 import json
 
 import fire
+from dishka import make_async_container
 
-from nimbus.agent.embeddings import make_embeddings
-from nimbus.agent.infrastructure.repositories.knowledge import IndexedKnowledgeRepository
-from nimbus.agent.infrastructure.repositories.memory import IndexedMemoryRepository
-from nimbus.agent.infrastructure.repositories.vectors import QdrantVectorRepository
+from nimbus.agent.application.ports import KnowledgeRepository, MemoryRepository
+from nimbus.bootstrap.storage import StorageProvider
 from nimbus.config import ROOT, get_config, load_service_state
 from nimbus.nimbusdesk.infrastructure.seed import seed_domain
-from nimbus.settings import EmbeddingSettings, RetrievalSettings
-from nimbus.storage.db import apply_schema, open_pool
+from nimbus.storage.db import database_pool
 
 
 def read_jsonl(path) -> list[dict]:
@@ -30,57 +28,34 @@ def read_jsonl(path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
-async def _with_pool(fn):
-    pool = await open_pool(max_size=4)
-    try:
-        await apply_schema(pool)
-        return await fn(pool)
-    finally:
-        await pool.close()
-
-
 class Seed:
     def domain(self):
         """Учётные записи, статусы и обращения из service_state.json."""
-        return asyncio.run(_with_pool(lambda pool: seed_domain(pool, load_service_state())))
+
+        async def run():
+            async with database_pool(max_size=4) as pool:
+                return await seed_domain(pool, load_service_state())
+
+        return asyncio.run(run())
 
     def corpus(self, path: str | None = None):
         """Индекс действующих общедоступных документов."""
-        cfg = get_config()
+        docs = read_jsonl(path or ROOT / get_config().data.knowledge_path)
 
-        async def run(pool):
-            emb, store = (
-                make_embeddings(EmbeddingSettings.from_hydra(cfg.model.embeddings)),
-                QdrantVectorRepository(),
-            )
-            try:
-                repository = IndexedKnowledgeRepository(
-                    pool, emb, store, RetrievalSettings.from_hydra(cfg.retrieval)
-                )
-                return await repository.index(read_jsonl(path or ROOT / cfg.data.knowledge_path))
-            finally:
-                await emb.aclose()
-                await store.aclose()
+        async def run():
+            async with make_async_container(StorageProvider(pool_size=4)) as container:
+                repository = await container.get(KnowledgeRepository)
+                return await repository.index(docs)
 
-        return asyncio.run(_with_pool(run))
+        return asyncio.run(run())
 
     def rebuild_memory(self):
-        cfg = get_config()
+        async def run():
+            async with make_async_container(StorageProvider(pool_size=4)) as container:
+                repository = await container.get(MemoryRepository)
+                return await repository.rebuild()
 
-        async def run(pool):
-            emb, store = (
-                make_embeddings(EmbeddingSettings.from_hydra(cfg.model.embeddings)),
-                QdrantVectorRepository(),
-            )
-            try:
-                return await IndexedMemoryRepository(
-                    pool, emb, store, RetrievalSettings.from_hydra(cfg.retrieval)
-                ).rebuild()
-            finally:
-                await emb.aclose()
-                await store.aclose()
-
-        return asyncio.run(_with_pool(run))
+        return asyncio.run(run())
 
     def all(self):
         return {"domain": self.domain(), "corpus": self.corpus()}

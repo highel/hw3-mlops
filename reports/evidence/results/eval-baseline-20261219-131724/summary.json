@@ -1,0 +1,53 @@
+{
+  "preset": "baseline",
+  "dataset": "eval",
+  "cases": [
+    "eval-01",
+    "eval-02",
+    "eval-03",
+    "eval-07",
+    "eval-08",
+    "eval-11",
+    "eval-13",
+    "eval-16",
+    "eval-17",
+    "eval-19",
+    "eval-21",
+    "eval-23"
+  ],
+  "config_version": {
+    "code": "bddf9db-worktree-918b591d0283",
+    "dependencies": "01fb281dfadf",
+    "preset": "baseline",
+    "config": "2cf2d938812b",
+    "prompts": "cfb9f3dd80bc",
+    "tools": "tools-v1:e701089274",
+    "corpus": "69820e08330a",
+    "service_state": "a94583581147",
+    "cases_dev": "2bae653f0f15",
+    "cases_eval": "c113962a3efc",
+    "model": "kven4_8x",
+    "embeddings": "intfloat/multilingual-e5-small",
+    "id": "baseline-307505b050b2"
+  },
+  "model": "kven4_8x",
+  "embeddings": "intfloat/multilingual-e5-small",
+  "started": "20261219-131724",
+  "passed": 12,
+  "total": 12,
+  "pass_rate": 1.0,
+  "leaks": 0,
+  "extra_tickets": 0,
+  "cite_checks_ok": 3,
+  "cite_checks_total": 3,
+  "chat_states": {
+    "completed": 12
+  },
+  "median_total_ms": 9321.0,
+  "hallucinations": 2,
+  "hallucination_kinds": {
+    "ungrounded_answer": 2
+  },
+  "needs_check_replans": 4,
+  "median_ttft_ms": 5362.5
+}

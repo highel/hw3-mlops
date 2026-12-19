@@ -12,14 +12,14 @@ from langgraph.config import get_stream_writer
 
 from nimbus.agent.contracts import AuthenticatedActor, ChatEvent, RunResult
 from nimbus.agent.hallucination import Grounding
-from nimbus.agent.state import AgentState
+from nimbus.agent.state import PipelineServices
 from nimbus.agent.trace import Tracer
 from nimbus.settings import AgentSettings
 
 
 @dataclass(kw_only=True)
 class RequestContext:
-    services: AgentState
+    services: PipelineServices
     actor: AuthenticatedActor
     dialog_id: str
     request_id: UUID

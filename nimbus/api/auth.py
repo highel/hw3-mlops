@@ -24,3 +24,7 @@ def require_admin(x_admin_secret: str | None = None) -> None:
     secret = os.environ.get("NIMBUS_ADMIN_SECRET", "")
     if not secret or not x_admin_secret or not hmac.compare_digest(secret, x_admin_secret):
         raise RequestError(HTTPStatus.FORBIDDEN, "admin secret required")
+
+
+class AdminAccess:
+    """Доступ к административным операциям после проверки секрета запроса."""

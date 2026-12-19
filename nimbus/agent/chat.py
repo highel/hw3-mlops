@@ -12,11 +12,10 @@ from enum import StrEnum
 from langgraph.graph.state import CompiledStateGraph
 from operetta.ddd import ConflictError
 
-from nimbus.agent.application.ports import ChatRepository
 from nimbus.agent.contracts import AuthenticatedActor, ChatEvent, NewChatRequest, RequestState
 from nimbus.agent.pipeline import stream_request
 from nimbus.agent.request_context import RequestContext
-from nimbus.agent.state import AgentState
+from nimbus.agent.state import ChatCapacity, PipelineServices
 from nimbus.config import Identity
 
 ChatMessage = tuple[ChatEvent, dict]
@@ -66,14 +65,14 @@ async def _replay(row: dict):
 class ChatService:
     def __init__(
         self,
-        services: AgentState,
+        services: PipelineServices,
         workflow: CompiledStateGraph,
-        chats: ChatRepository,
+        capacity: ChatCapacity,
         actor: AuthenticatedActor,
     ):
         self.services = services
         self.workflow = workflow
-        self.chats = chats
+        self.capacity = capacity
         self.actor = actor
 
     @asynccontextmanager
@@ -82,7 +81,7 @@ class ChatService:
         identity = self.actor.identity
         did = dialog_id(identity, dialog)
         fingerprint = hashlib.sha256(f"{did}\n{message}".encode()).hexdigest()[:32]
-        previous = await self.chats.find_previous(did, identity.user_id, dialog, idempotency_key)
+        previous = await self.services.chats.find_previous(did, identity.user_id, dialog, idempotency_key)
         if previous:
             if previous["message_hash"] != fingerprint:
                 raise ChatRejected(
@@ -93,18 +92,18 @@ class ChatService:
             yield ChatStream(None, _replay(previous))
             return
 
-        if services.per_user[identity.user_id] >= services.settings.runtime.max_concurrent_per_user:
+        if self.capacity.per_user[identity.user_id] >= services.settings.runtime.max_concurrent_per_user:
             raise ChatRejected(ChatRejection.USER_LIMIT, "too many concurrent requests for this user")
-        if services.global_sem.locked():
+        if self.capacity.global_sem.locked():
             raise ChatRejected(ChatRejection.CAPACITY, "service is at capacity, retry later")
 
         # Резервируем место до обращения к БД, чтобы параллельные запросы учитывали лимит.
-        await services.global_sem.acquire()
-        services.per_user[identity.user_id] += 1
+        await self.capacity.global_sem.acquire()
+        self.capacity.per_user[identity.user_id] += 1
         try:
             request_id = uuid.uuid4()
             try:
-                await self.chats.begin(
+                await self.services.chats.begin(
                     NewChatRequest(
                         request_id,
                         identity.user_id,
@@ -136,8 +135,8 @@ class ChatService:
                     run.result.reason = "client disconnected"
                     await asyncio.shield(self._finish(run))
         finally:
-            services.per_user[identity.user_id] -= 1
-            services.global_sem.release()
+            self.capacity.per_user[identity.user_id] -= 1
+            self.capacity.global_sem.release()
 
     async def _stream(self, dialog: str, run: RequestContext):
         try:
@@ -180,7 +179,9 @@ class ChatService:
             + usage["completion_tokens"] / 1e6 * float(model.price_output_per_m),
             6,
         )
-        if not await self.chats.finish(run.request_id, run.dialog_id, run.message, result, duration, usage):
+        if not await self.services.chats.finish(
+            run.request_id, run.dialog_id, run.message, result, duration, usage
+        ):
             return
         await run.tracer.record(
             ChatEvent.FINISH,

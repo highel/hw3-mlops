@@ -1,4 +1,5 @@
 from operetta.app import Application
+from operetta.integrations.aiohttp.providers import AIOHTTPServiceRequestProvider
 from operetta.integrations.aiohttp.service import AIOHTTPService
 
 from nimbus.api.http import request_errors
@@ -17,7 +18,7 @@ def build_application(host: str, port: int, static_root: str) -> Application:
             docs_title="NimbusDesk domain API",
             docs_servers=("/",),
         ),
-        di_providers=[NimbusDeskProvider()],
+        di_providers=[NimbusDeskProvider(), AIOHTTPServiceRequestProvider()],
         warmup_dependencies=True,
         log_level="info",
     )

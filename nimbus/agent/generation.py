@@ -29,6 +29,13 @@ if TYPE_CHECKING:
     from nimbus.agent.request_context import RequestContext
 
 
+def _token_totals(usage: UsageMetadataCallbackHandler) -> dict[str, int]:
+    return {
+        key: sum(item[key] for item in usage.usage_metadata.values())
+        for key in ("input_tokens", "output_tokens")
+    }
+
+
 def citation_filter(
     allowed: set[tuple[str, int]],
     raw: list[str],
@@ -116,12 +123,7 @@ async def generate(state: PipelineState, runtime: Runtime):
         async for text in chain.astream(messages, config={"callbacks": [usage]}):
             run.emit_text(text)
         sp.update(
-            usage=run.account_usage(
-                {
-                    "input_tokens": sum(item["input_tokens"] for item in usage.usage_metadata.values()),
-                    "output_tokens": sum(item["output_tokens"] for item in usage.usage_metadata.values()),
-                }
-            ),
+            usage=run.account_usage(_token_totals(usage)),
             cited=[f"{d} v{v}" for d, v in cited],
             removed_citations=removed,
             chars=len(run.result.text),
@@ -162,12 +164,7 @@ async def verify_answer(state: PipelineState, runtime: Runtime):
                 structured_output_kwargs={"method": "json_schema"},
             )
             assessment = await evaluator(context=run.grounding.texts, outputs=state["raw_answer"])
-        run.account_usage(
-            {
-                "input_tokens": sum(item["input_tokens"] for item in usage.usage_metadata.values()),
-                "output_tokens": sum(item["output_tokens"] for item in usage.usage_metadata.values()),
-            }
-        )
+        run.account_usage(_token_totals(usage))
         await run.tracer.record("groundedness", assessment)
         if assessment["score"] is False:
             findings.append(

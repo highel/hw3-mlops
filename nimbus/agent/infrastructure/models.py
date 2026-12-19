@@ -31,3 +31,12 @@ async def open_chat_model(cfg: ModelSettings) -> AsyncIterator[BaseChatModel]:
             use_responses_api=False,
             extra_body=cfg.extra_body,
         )
+
+
+async def model_health(model: BaseChatModel) -> dict:
+    try:
+        if isinstance(model, ChatOpenAI):
+            await model.root_async_client.models.list(timeout=5)
+        return {"ok": True}
+    except Exception as error:
+        return {"ok": False, "error": type(error).__name__}

@@ -2,7 +2,8 @@
 
 import asyncio
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import NewType
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.tools import StructuredTool
@@ -16,14 +17,15 @@ from nimbus.agent.application.ports import (
     ProposalRepository,
     TraceRepository,
 )
-from nimbus.agent.application.vector_repository import VectorRepository
 from nimbus.settings import AgentSettings
 
+ConfigVersion = NewType("ConfigVersion", dict)
 
-@dataclass
-class AgentState:
+
+@dataclass(frozen=True)
+class PipelineServices:
     settings: AgentSettings
-    config_version: dict
+    config_version: ConfigVersion
     chats: ChatRepository
     proposals: ProposalRepository
     knowledge: KnowledgeRepository
@@ -31,8 +33,11 @@ class AgentState:
     traces: TraceRepository
     llm: BaseChatModel
     embedder: EmbeddingModel
-    vectors: VectorRepository
     domain: NimbusDeskClient
     tools: list[StructuredTool]
-    global_sem: asyncio.Semaphore
-    per_user: defaultdict[str, int] = field(default_factory=lambda: defaultdict(int))
+
+
+class ChatCapacity:
+    def __init__(self, settings: AgentSettings):
+        self.global_sem = asyncio.Semaphore(settings.runtime.max_concurrent_requests)
+        self.per_user: defaultdict[str, int] = defaultdict(int)

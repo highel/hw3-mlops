@@ -54,12 +54,10 @@ class TraceRepository(Protocol):
     async def append(
         self,
         request_id: UUID,
-        seq: int,
         stage: str,
         started_at: datetime,
         duration_ms: int | None,
         status: str,
         data: dict,
-    ) -> None: ...
+    ) -> int: ...
     async def list_spans(self, request_id: UUID) -> list[dict]: ...
-    async def last_sequence(self, request_id: UUID) -> int: ...
